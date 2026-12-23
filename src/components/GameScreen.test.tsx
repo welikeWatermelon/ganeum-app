@@ -37,7 +37,7 @@ const guesses = () => server.calls.filter((c) => c.endsWith('/guesses')).length;
 
 async function start() {
   await render(<GameScreen />);
-  await waitFor(() => expect(screen.getByText(/12월/)).toBeTruthy());
+  await waitFor(() => expect(screen.getByText(/^12월 \d+일/)).toBeTruthy());
 }
 
 async function type(word: string) {
@@ -87,8 +87,23 @@ test('정답을 맞히면 결과에서 홈으로 갈 수 있고, 다시 켜면 �
   await screen.unmount();
   await start();
   await waitFor(() => expect(screen.getByText('오늘은 다 그렸어요')).toBeTruthy());
-  await fireEvent.press(screen.getByLabelText('2번 만에 맞힌 결과 보기'));
+  await fireEvent.press(screen.getByLabelText('오늘 결과 보기'));
   expect(screen.getByText('바다')).toBeTruthy();
+});
+
+test('홈에서 연속 기록과 이번 달 기록을 보여준다', async () => {
+  const solved = (puzzleNo: number) => ({ version: 1, puzzleNo, date: `2026-12-${25 + puzzleNo}`, startedAt: '', finishedAt: '', result: 'solved', answer: '강', guesses: [{ word: '강', score: 100, rank: null, correct: true, at: '' }] });
+  await AsyncStorage.multiSet([1, 2].map((no) => [`record:${no}`, JSON.stringify(solved(no))]));
+  server.puzzleNo = 3;
+  await start();
+  await type('하늘');
+  await type('바다');
+  await waitFor(() => expect(screen.getByLabelText('홈으로')).toBeTruthy());
+  await fireEvent.press(screen.getByLabelText('홈으로'));
+  await waitFor(() => expect(screen.getByLabelText('3일째 이어서 그렸어요')).toBeTruthy());
+  expect(screen.getByLabelText('12월 28일, 2번 만에 맞힘')).toBeTruthy();
+  expect(screen.getByLabelText('12월 26일, 1번 만에 맞힘')).toBeTruthy();
+  expect(screen.getByLabelText('12월 25일')).toBeTruthy();
 });
 
 test('자정이 되면 홈에서 새 단어로 넘어가고, 새 단어를 맞히면 결과부터 나온다', async () => {

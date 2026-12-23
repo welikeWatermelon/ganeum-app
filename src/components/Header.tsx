@@ -13,8 +13,8 @@ export function GameHeader({ note }: { note: string }) {
       <HandTxt size={28} line={44} style={{ letterSpacing: -1 }}>{APP_NAME}</HandTxt>
       <View style={styles.side}>
         <Txt size={14} line={44} color="sub">{note}</Txt>
-        <Pressable accessibilityRole="button" accessibilityLabel="규칙과 정보" onPress={() => router.push('/info')}>
-          <SketchIcon name="help" />
+        <Pressable accessibilityRole="button" accessibilityLabel="마이페이지" onPress={() => router.push('/me')}>
+          <SketchIcon name="me" />
         </Pressable>
       </View>
     </View>

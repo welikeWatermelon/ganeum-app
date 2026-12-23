@@ -28,9 +28,22 @@ export function SketchFrame({ shape, filled }: { shape: 'field' | 'button' | 'co
   );
 }
 
+const DAY = 'M16 2.5 C24 1.5 30 7.5 29.4 16 C29.6 24 24 30 15.5 29.4 C7.5 29.6 1.8 24 2.4 15.5 C2.2 8 8 2 18 2.6';
+
+/** 달력에서 맞힌 날은 채우고, 풀다 만 날은 점선으로 두른다. */
+export function SketchDay({ solved }: { solved: boolean }) {
+  const colors = useColors();
+  return (
+    <Svg style={StyleSheet.absoluteFill} pointerEvents="none" width="100%" height="100%" viewBox="0 0 32 32">
+      <Path d={DAY} fill={solved ? colors.ink : 'none'} stroke={solved ? colors.ink : colors.dot} strokeWidth={1.6} strokeLinecap="round" strokeDasharray={solved ? undefined : [0.5, 4]} />
+    </Svg>
+  );
+}
+
 const ICONS = {
-  help: { size: 44, width: 1.9, d: 'M22 11 C31 10 34 17 33 23 C32 31 26 34 20 33 C13 32 10 26 11 21 C12 14 17 10 24 12 M18.5 19 C19 15 26 15 25.5 19.5 C25 22 22 22 22 25 M22 28.6 L22 28.8' },
   back: { size: 44, width: 2.4, d: 'M26 12 C22 16 18 19 15 22 C19 25 22 29 27 33' },
+  next: { size: 44, width: 2.4, d: 'M18 12 C22 16 26 19 29 22 C25 25 22 29 17 33' },
+  me: { size: 44, width: 1.9, d: 'M22 11 C27 10.5 29 14 28.5 17.5 C28 21 25 23 21.5 22.5 C18 22 16 19.5 16.5 16 C17 13 19 11 23 11.5 M11.5 33 C12 28 16 26 22 26 C28 26 32 28 32.5 33' },
   notice: { size: 24, width: 2, d: 'M12 3 C18 3 21 7 21 12 C21 18 17 21 12 21 C6 21 3 17 3 12 C3 7 7 3 13 3.5 M12 7.5 C12 9.5 12 11 12 13 M12 16.6 L12 16.8' },
 };
 

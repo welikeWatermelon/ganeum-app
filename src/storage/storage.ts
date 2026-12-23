@@ -21,6 +21,17 @@ export function getInstallId(): Promise<string> {
 export const loadRecord = async (puzzleNo: number) =>
   parseRecord(await AsyncStorage.getItem(`record:${puzzleNo}`).catch(() => null));
 
+/** 지금까지의 모든 기록. 깨진 기록은 건너뛴다. */
+export async function loadAllRecords(): Promise<DayRecord[]> {
+  try {
+    const keys = (await AsyncStorage.getAllKeys()).filter((key) => key.startsWith('record:'));
+    const rows = await AsyncStorage.multiGet(keys);
+    return rows.map(([, raw]) => parseRecord(raw)).filter((r) => r !== null);
+  } catch {
+    return [];
+  }
+}
+
 export const saveRecord = (record: DayRecord) =>
   AsyncStorage.setItem(`record:${record.puzzleNo}`, JSON.stringify(record));
 
