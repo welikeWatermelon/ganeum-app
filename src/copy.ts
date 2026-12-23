@@ -1,4 +1,4 @@
-export const APP_NAME = '말모이';
+export const APP_NAME = '가늠';
 
 /** 정답이나 단어 뒤에 조사를 붙이지 않는다. 받침에 따라 어색해질 수 있다. */
 export const STATUS_TEXT = {
