@@ -1,4 +1,6 @@
-import { useColorScheme, useWindowDimensions } from 'react-native';
+import { useWindowDimensions } from 'react-native';
+
+import { useScheme } from './mode';
 
 const light = {
   bg: '#FFFFFF',
@@ -26,7 +28,7 @@ const dark: Colors = {
   dim: 'rgba(0,0,0,0.6)',
 };
 
-export const useColors = (): Colors => (useColorScheme() === 'dark' ? dark : light);
+export const useColors = (): Colors => (useScheme() === 'dark' ? dark : light);
 
 const regular = { small: false, score: 88, scoreLine: 84, percent: 44, cat: 172, startCat: 196, homeCat: 132, resultCat: 252, row: 50 };
 const small = { small: true, score: 68, scoreLine: 64, percent: 34, cat: 132, startCat: 120, homeCat: 96, resultCat: 190, row: 44 };
