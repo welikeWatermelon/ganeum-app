@@ -14,8 +14,9 @@ export type DayRecord = {
   answer: string | null;
   /** 적은 순서. 시도 횟수는 길이로 구한다. */
   guesses: Guess[];
-  /** 공유하고 받은 10위 단어. */
+  /** 공유하고 받은 힌트. 보통 10위지만 정답과 글자가 겹치면 그다음 순위가 온다. */
   hint?: string;
+  hintRank?: number;
 };
 
 const HINT_RANK = 10;

@@ -27,7 +27,7 @@ global.fetch = jest.fn(async (url: string, init: RequestInit) => {
     const day = 25 + server.puzzleNo;
     return reply(200, { puzzleNo: server.puzzleNo, date: `2026-12-${day}`, nextPuzzleAt: server.nextPuzzleAt || `2099-12-${day}T00:00:00+09:00`, yesterdayAnswer: server.puzzleNo > 1 ? '바다' : null });
   }
-  if (path.endsWith('/hint')) return reply(200, { rank: 10, word: '파도' });
+  if (path.endsWith('/hint')) return reply(200, { rank: 11, word: '파도' });
   if (server.closed) return reply(410, { code: 'PUZZLE_CLOSED' });
   const found = WORDS[JSON.parse(init.body as string).word];
   return found ? reply(200, found) : reply(422, { code: 'UNKNOWN_WORD' });
@@ -187,6 +187,7 @@ test('친구에게 공유해야 10위 힌트를 보여준다', async () => {
   server.online = true;
   await fireEvent.press(screen.getByLabelText('힌트 보기'));
   await waitFor(() => expect(screen.getByText('파도')).toBeTruthy());
+  expect(screen.getByText('정답과 11번째로 가까운 단어')).toBeTruthy();
   expect(share).toHaveBeenCalledTimes(2); // 이미 공유했으면 다시 묻지 않는다
 
   await screen.unmount();

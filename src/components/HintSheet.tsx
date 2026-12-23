@@ -8,10 +8,10 @@ import { MOTION, SPACE, useColors } from '@/theme/theme';
 import { Button } from './Button';
 import { Txt } from './Txt';
 
-type Props = { visible: boolean; hint: string | undefined; onTakeHint: () => Promise<boolean>; onClose: () => void };
+type Props = { visible: boolean; hint: string | undefined; rank?: number; onTakeHint: () => Promise<boolean>; onClose: () => void };
 
 /** 친구에게 한 번 공유하면 그날의 10위 단어를 보여준다. 한 번 받은 힌트는 공유 없이 다시 볼 수 있다. */
-export function HintSheet({ visible, hint, onTakeHint, onClose }: Props) {
+export function HintSheet({ visible, hint, rank = 10, onTakeHint, onClose }: Props) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const [busy, setBusy] = useState(false);
@@ -43,7 +43,7 @@ export function HintSheet({ visible, hint, onTakeHint, onClose }: Props) {
       >
         {hint ? (
           <>
-            <Txt size={16} line={24} weight={400} color="sub">정답과 10번째로 가까운 단어</Txt>
+            <Txt size={16} line={24} weight={400} color="sub">정답과 {rank}번째로 가까운 단어</Txt>
             <Txt size={30} line={42} weight={600} accessibilityRole="header">{hint}</Txt>
           </>
         ) : (
