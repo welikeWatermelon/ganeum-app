@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
 
 import type { Status } from '@/copy';
+import { useScheme } from '@/theme/mode';
 import { FONTS, SPACE, useColors } from '@/theme/theme';
 import { SketchFrame } from './Sketch';
 import { Txt } from './Txt';
@@ -21,6 +22,7 @@ type Props = {
  */
 export function GuessInput({ placeholder, status, busy, onSubmit, onEdit, onRetry }: Props) {
   const colors = useColors();
+  const scheme = useScheme();
   const input = useRef<TextInputInstance>(null);
   const text = useRef('');
   const retry = status === 'offline';
@@ -61,6 +63,7 @@ export function GuessInput({ placeholder, status, busy, onSubmit, onEdit, onRetr
         maxLength={40}
         maxFontSizeMultiplier={1.4}
         selectionColor={colors.ink}
+        keyboardAppearance={scheme}
         style={[styles.input, { color: colors.ink }]}
       />
       <Pressable

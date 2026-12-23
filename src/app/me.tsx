@@ -1,15 +1,24 @@
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { Choice } from '@/components/Choice';
 import { BackHeader } from '@/components/Header';
 import { ListRow } from '@/components/ListRow';
 import { Screen } from '@/components/Screen';
 import { Txt } from '@/components/Txt';
 import { getStats } from '@/game/stats';
 import { useRecords } from '@/storage/useRecords';
+import { setMode, useMode } from '@/theme/mode';
 import { SPACE } from '@/theme/theme';
 
+const MODE_OPTIONS = [
+  { value: 'auto', label: '기기 설정' },
+  { value: 'light', label: '밝게' },
+  { value: 'dark', label: '어둡게' },
+] as const;
+
 export default function Me() {
+  const mode = useMode();
   const stats = getStats(useRecords() ?? []);
   return (
     <Screen>
@@ -21,6 +30,8 @@ export default function Me() {
           <Stat label="평균" value={stats.average} unit="번" />
           <Stat label="가장 적게" value={stats.fewest} unit="번" />
         </View>
+        <Title>화면</Title>
+        <Choice options={MODE_OPTIONS} value={mode} onChange={setMode} />
         <Title>더 보기</Title>
         <ListRow label="기록 달력" onPress={() => router.push('/calendar')} />
         <ListRow label="규칙 다시 보기" onPress={() => router.push({ pathname: '/rules', params: { again: '1' } })} />
@@ -46,7 +57,7 @@ function Stat({ label, value, unit }: { label: string; value: number | null; uni
 
 const styles = StyleSheet.create({
   content: { paddingTop: 8, paddingHorizontal: SPACE, paddingBottom: 32 },
-  title: { marginTop: 20 },
+  title: { marginTop: 28 },
   stats: { flexDirection: 'row', gap: 12, marginTop: 6 },
   stat: { flex: 1 },
 });
