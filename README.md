@@ -1,7 +1,7 @@
-# 말모이
+# 가늠
 
 하루에 한 단어를 뜻으로 맞히는 iOS 게임이에요. 단어를 적으면 정답과 뜻이 얼마나 가까운지 %로 알려주고, 가까울수록 연필 고양이가 그려져요.
-점수를 계산하는 서버는 [malmoi-server](https://github.com/welikeWatermelon/malmoi-server)에 있어요.
+점수를 계산하는 서버는 [ganeum-server](https://github.com/welikeWatermelon/ganeum-server)에 있어요.
 
 - Expo SDK 58, React Native 0.88, TypeScript
 - 로그인 없이 바로 시작하고, 기록은 기기에 남아요
@@ -10,8 +10,8 @@
 
 아이폰에 앱스토어의 **Expo Go**를 설치하고, Windows PC와 같은 와이파이에 연결해요.
 
-1. 서버 켜기: Windows PC의 PowerShell, `malmoi-server` 폴더에서 `.\run-local.cmd`
-2. 앱 켜기: Windows PC에서 PowerShell을 하나 더 열고, `malmoi-app` 폴더에서
+1. 서버 켜기: Windows PC의 PowerShell, `ganeum-server` 폴더에서 `.\run-local.cmd`
+2. 앱 켜기: Windows PC에서 PowerShell을 하나 더 열고, `ganeum-app` 폴더에서
 
 ```powershell
 npm install

@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "말모이",
-    "slug": "malmoi",
+    "name": "가늠",
+    "slug": "ganeum",
     "version": "1.0.0",
-    "scheme": "malmoi",
+    "scheme": "ganeum",
     "platforms": ["ios", "web"],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.welikewatermelon.malmoi",
+      "bundleIdentifier": "com.welikewatermelon.ganeum",
       "supportsTablet": false,
       "config": { "usesNonExemptEncryption": false }
     },
