@@ -30,6 +30,6 @@ export const GuessRow = memo(function GuessRow({ guess, index, height, current, 
 const styles = StyleSheet.create({
   row: { justifyContent: 'center' },
   cells: { flexDirection: 'row', alignItems: 'center' },
-  word: { flex: 1 },
+  word: { flex: 1, marginRight: 8 },
   percent: { width: 66, textAlign: 'right' },
 });

@@ -14,7 +14,7 @@ export function StartView({ yesterdayAnswer }: { yesterdayAnswer: string | null 
   return (
     <View style={styles.start}>
       <PencilCat percent={0} size={sizes.startCat} duration={0} />
-      <Txt size={24} line={34} weight={600} center accessibilityRole="header" style={{ marginTop: sizes.small ? 12 : 34 }}>오늘의 단어를 맞혀보세요</Txt>
+      <Txt size={24} line={34} weight={600} center maxFontSizeMultiplier={1.2} accessibilityRole="header" style={{ marginTop: sizes.small ? 12 : 34 }}>오늘의 단어를 맞혀보세요</Txt>
       <Txt size={16} line={24} weight={400} color="sub" center style={styles.startBody}>뜻이 가까울수록 그림이 완성돼요</Txt>
       {yesterdayAnswer && (
         <View accessible accessibilityLabel={`어제의 단어, ${yesterdayAnswer}`} style={[styles.yesterday, { marginTop: sizes.small ? 8 : 20 }]}>
@@ -89,6 +89,6 @@ const styles = StyleSheet.create({
   startBody: { marginTop: 6 },
   yesterday: { flexDirection: 'row', gap: 8 },
   play: { flex: 1 },
-  tools: { height: 44, paddingHorizontal: SPACE, flexDirection: 'row', justifyContent: 'space-between' },
+  tools: { minHeight: 44, paddingHorizontal: SPACE, flexDirection: 'row', justifyContent: 'space-between' },
   list: { paddingHorizontal: SPACE, paddingBottom: 12 },
 });

@@ -17,7 +17,7 @@ export function ScoreBoard({ guess }: { guess: Guess }) {
   const sizes = useSizes();
   const percent = toPercent(guess.score, guess.correct);
   return (
-    <View style={[styles.board, { height: sizes.cat + 6 }]}>
+    <View style={[styles.board, { minHeight: sizes.cat + 6 }]}>
       <View style={[styles.cat, { pointerEvents: 'none' }]}>
         <PencilCat key={guess.word} percent={percent} size={sizes.cat} />
       </View>
