@@ -17,6 +17,7 @@
     "plugins": [
       "expo-router",
       "expo-font",
+      ["expo-notifications", { "enableRemoteNotifications": false }],
       ["expo-splash-screen", {
         "backgroundColor": "#FFFFFF",
         "image": "./assets/splash.png",

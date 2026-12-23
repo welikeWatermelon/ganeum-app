@@ -7,6 +7,7 @@ import { ListRow } from '@/components/ListRow';
 import { Screen } from '@/components/Screen';
 import { Txt } from '@/components/Txt';
 import { getStats } from '@/game/stats';
+import { ReminderSwitch } from '@/reminder/ReminderSwitch';
 import { useRecords } from '@/storage/useRecords';
 import { setMode, useMode } from '@/theme/mode';
 import { SPACE } from '@/theme/theme';
@@ -32,6 +33,8 @@ export default function Me() {
         </View>
         <Title>화면</Title>
         <Choice options={MODE_OPTIONS} value={mode} onChange={setMode} />
+        <Title>알림</Title>
+        <ReminderSwitch />
         <Title>더 보기</Title>
         <ListRow label="기록 달력" onPress={() => router.push('/calendar')} />
         <ListRow label="규칙 다시 보기" onPress={() => router.push({ pathname: '/rules', params: { again: '1' } })} />
