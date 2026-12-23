@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { AppState } from 'react-native';
+import { AppState, StyleSheet } from 'react-native';
 
 import { GameScreen } from './GameScreen';
 
@@ -95,6 +95,25 @@ test('포기는 한 번 더 묻고, 그날 최고 점수까지만 그린다', as
   await fireEvent.press(screen.getByLabelText('포기하고 정답 보기'));
   await waitFor(() => expect(screen.getByLabelText('오늘은 46%까지 그렸어요')).toBeTruthy());
   expect(screen.getByText('바다')).toBeTruthy();
+});
+
+/** iOS는 줄 높이 밖으로 나간 글자를 자른다. IBM Plex Sans KR은 줄 높이가 글자 크기의 1.2배보다 작으면 윗부분이 잘린다. */
+function expectNoClippedText() {
+  const styles = screen.getAllByText(/./).map((n) => StyleSheet.flatten(n.props.style));
+  expect(styles.length).toBeGreaterThan(3);
+  for (const { fontSize, lineHeight } of styles) {
+    if (lineHeight !== undefined) expect(lineHeight / fontSize!).toBeGreaterThanOrEqual(1.2);
+  }
+}
+
+test('점수와 정답이 iOS에서 잘리지 않는 줄 높이를 쓴다', async () => {
+  await start();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('12월 26일, 1번째')).toBeTruthy());
+  expectNoClippedText();
+  await type('바다');
+  await waitFor(() => expect(screen.getByText('100%')).toBeTruthy());
+  expectNoClippedText();
 });
 
 test('인터넷이 끊기면 기록을 지키고 다시 시도할 수 있다', async () => {

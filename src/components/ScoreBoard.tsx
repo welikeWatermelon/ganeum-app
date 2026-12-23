@@ -9,6 +9,9 @@ import { MOTION, SPACE, useSizes } from '@/theme/theme';
 import { PencilCat } from './PencilCat';
 import { Txt } from './Txt';
 
+/** IBM Plex Sans KR의 원래 줄 높이. 글자 크기의 1.5배 (1.085 + 0.415). */
+const FONT_HEIGHT = 1.5;
+
 /** 방금 적은 단어의 점수. 단어가 바뀌면 처음부터 다시 그린다. */
 export function ScoreBoard({ guess }: { guess: Guess }) {
   const sizes = useSizes();
@@ -43,8 +46,10 @@ function CountUp({ to, size, line }: { to: number; size: number; line: number })
     });
     return () => cancelAnimationFrame(frame);
   }, [to, still]);
+  // 줄 높이를 글자보다 작게 주면 iOS가 숫자 윗부분을 자른다. 글꼴 원래 높이로 두고, 남는 위아래를 음수 여백으로 줄인다.
+  const trim = (line - size * FONT_HEIGHT) / 2;
   return (
-    <Txt size={size} line={line} weight={600} maxFontSizeMultiplier={1.2} style={styles.number}>{value}</Txt>
+    <Txt size={size} weight={600} maxFontSizeMultiplier={1.2} style={[styles.number, { marginVertical: trim }]}>{value}</Txt>
   );
 }
 
