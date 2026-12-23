@@ -1,4 +1,4 @@
-import { addGuess, findGuess, giveUp, isValidWord, newRecord, normalizeWord, parseRecord, sortByScore, type Guess } from './record';
+import { addGuess, findGuess, isValidWord, newRecord, normalizeWord, parseRecord, sortByScore, type Guess } from './record';
 
 const puzzle = { puzzleNo: 3, date: '2026-12-26' };
 const guess = (word: string, score: number, correct = false): Guess => ({ word, score, rank: null, correct, at: '2026-12-26T12:00:00.000Z' });
@@ -26,11 +26,9 @@ test('정답을 맞히면 끝난 시각과 정답이 남는다', () => {
   expect(r).toMatchObject({ result: 'solved', answer: '사랑', finishedAt: '2026-12-26T12:00:00.000Z' });
 });
 
-test('끝난 뒤에는 추측도 포기도 바뀌지 않는다', () => {
-  const r = giveUp(newRecord(puzzle, 'T0'), '사랑', 'T1');
-  expect(r).toMatchObject({ result: 'gaveUp', answer: '사랑', finishedAt: 'T1' });
+test('끝난 뒤에는 추측을 더 쌓지 않는다', () => {
+  const r = addGuess(newRecord(puzzle, 'T0'), guess('사랑', 100, true));
   expect(addGuess(r, guess('바다', 30))).toBe(r);
-  expect(giveUp(r, '바다', 'T2')).toBe(r);
 });
 
 test('반올림 전 점수로 정렬하고 원본은 그대로 둔다', () => {

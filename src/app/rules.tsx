@@ -36,7 +36,7 @@ export default function Rules() {
             </View>
           ))}
         </View>
-        <Txt size={15} line={24} weight={400} color="sub">{'못 맞혀도 포기하면 정답을 볼 수 있어요.\n새 단어는 매일 자정에 나와요.'}</Txt>
+        <Txt size={15} line={24} weight={400} color="sub">새 단어는 매일 자정에 나와요.</Txt>
         <View style={styles.button}>
           <Button filled label={again ? '돌아가기' : '시작하기'} onPress={start} />
         </View>
