@@ -1,9 +1,9 @@
 import Constants from 'expo-constants';
 import * as Linking from 'expo-linking';
-import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { BackHeader } from '@/components/Header';
+import { ListRow } from '@/components/ListRow';
 import { Screen } from '@/components/Screen';
 import { Txt } from '@/components/Txt';
 import { SPACE } from '@/theme/theme';
@@ -24,23 +24,14 @@ const FONT_SOURCES = [
 export default function Info() {
   return (
     <Screen>
-      <BackHeader title="규칙과 정보" />
+      <BackHeader title="출처와 정보" />
       <ScrollView alwaysBounceVertical={false} contentContainerStyle={styles.content}>
-        <Row label="규칙 다시 보기" onPress={() => router.push({ pathname: '/rules', params: { again: '1' } })} />
-        {PRIVACY_URL && <Row label="개인정보처리방침" onPress={() => void Linking.openURL(PRIVACY_URL)} />}
+        {PRIVACY_URL && <ListRow label="개인정보처리방침" onPress={() => void Linking.openURL(PRIVACY_URL)} />}
         <Section title="단어와 점수의 출처" items={SOURCES} />
         <Section title="글꼴" items={FONT_SOURCES} />
         <Txt size={14} line={22} weight={400} color="sub" style={styles.version}>버전 {Constants.expoConfig?.version}</Txt>
       </ScrollView>
     </Screen>
-  );
-}
-
-function Row({ label, onPress }: { label: string; onPress: () => void }) {
-  return (
-    <Pressable accessibilityRole="button" onPress={onPress}>
-      <Txt size={18} line={50}>{label}</Txt>
-    </Pressable>
   );
 }
 
@@ -59,7 +50,7 @@ function Section({ title, items }: { title: string; items: typeof SOURCES }) {
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, paddingTop: 16, paddingHorizontal: SPACE },
+  content: { flexGrow: 1, paddingHorizontal: SPACE },
   section: { marginTop: 30 },
   item: { marginTop: 10 },
   version: { marginTop: 'auto', paddingTop: 32, paddingBottom: 32 },

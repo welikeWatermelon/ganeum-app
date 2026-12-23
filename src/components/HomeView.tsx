@@ -1,18 +1,23 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { formatLeft } from '@/copy';
 import type { DayRecord } from '@/game/record';
+import { currentStreak } from '@/game/stats';
+import { useRecords } from '@/storage/useRecords';
 import { SPACE, useSizes } from '@/theme/theme';
 import { Button } from './Button';
+import { Calendar } from './Calendar';
 import { PencilCat } from './PencilCat';
 import { HandTxt, Txt } from './Txt';
 
 type Props = { record: DayRecord; nextPuzzleAt: string; onResult: () => void; onNewDay: () => void };
 
-/** 오늘 문제를 다 푼 사람의 홈. 더 할 일이 없다는 것과 다음 단어까지 남은 시간을 알려준다. */
+/** 오늘 문제를 다 푼 사람의 홈. 다음 단어까지 남은 시간과 지금까지의 기록을 보여준다. */
 export function HomeView({ record, nextPuzzleAt, onResult, onNewDay }: Props) {
-  const { startCat, small } = useSizes();
+  const { homeCat } = useSizes();
+  const records = useRecords(record);
+  const streak = currentStreak(records ?? [], record.puzzleNo);
   const [now, setNow] = useState(() => Date.now());
   const left = Date.parse(nextPuzzleAt) - now;
 
@@ -29,21 +34,24 @@ export function HomeView({ record, nextPuzzleAt, onResult, onNewDay }: Props) {
   }, [nextPuzzleAt]);
 
   return (
-    <View style={styles.home}>
-      <PencilCat percent={100} size={startCat} duration={0} />
-      <Txt size={24} line={34} weight={600} center accessibilityRole="header" style={{ marginTop: small ? 12 : 34 }}>오늘은 다 그렸어요</Txt>
-      <Txt size={16} line={24} weight={400} color="sub" center style={styles.body}>{formatLeft(left)}</Txt>
-      <HandTxt size={27} line={36} center style={{ marginTop: small ? 12 : 26 }}>내일 또 만나요</HandTxt>
+    <ScrollView alwaysBounceVertical={false} showsVerticalScrollIndicator={false} contentContainerStyle={styles.home}>
+      <PencilCat percent={100} size={homeCat} duration={0} />
+      <Txt size={24} line={34} weight={600} center accessibilityRole="header" style={styles.title}>오늘은 다 그렸어요</Txt>
+      <Txt size={16} line={24} weight={400} color="sub" center>{formatLeft(left)}</Txt>
+      {/* 하루는 '이어서'라고 할 수 없어 이틀부터 보여준다. 기록을 읽는 동안에도 자리를 지킨다 */}
+      <View style={styles.streak}>{streak > 1 && <HandTxt size={27} line={36} center>{`${streak}일째 이어서 그렸어요`}</HandTxt>}</View>
+      {records && <Calendar records={records} today={record.date} />}
       <View style={styles.bottom}>
-        <Button label={`${record.guesses.length}번 만에 맞힌 결과 보기`} onPress={onResult} />
+        <Button label="오늘 결과 보기" onPress={onResult} />
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const DAY = 25 * 60 * 60 * 1000;
 const styles = StyleSheet.create({
-  home: { flex: 1, alignItems: 'center', paddingTop: 8, paddingHorizontal: SPACE - 1 },
-  body: { marginTop: 6 },
-  bottom: { alignSelf: 'stretch', marginTop: 'auto', paddingBottom: 48 },
+  home: { flexGrow: 1, alignItems: 'center', paddingHorizontal: SPACE - 1 },
+  title: { marginTop: 8 },
+  streak: { minHeight: 16, marginTop: 8, marginBottom: 4 },
+  bottom: { alignSelf: 'stretch', marginTop: 'auto', paddingTop: 16, paddingBottom: 32 },
 });

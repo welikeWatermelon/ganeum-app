@@ -28,8 +28,8 @@ const dark: Colors = {
 
 export const useColors = (): Colors => (useColorScheme() === 'dark' ? dark : light);
 
-const regular = { small: false, score: 88, scoreLine: 84, percent: 44, cat: 172, startCat: 196, resultCat: 252, row: 50 };
-const small = { small: true, score: 68, scoreLine: 64, percent: 34, cat: 132, startCat: 120, resultCat: 190, row: 44 };
+const regular = { small: false, score: 88, scoreLine: 84, percent: 44, cat: 172, startCat: 196, homeCat: 132, resultCat: 252, row: 50 };
+const small = { small: true, score: 68, scoreLine: 64, percent: 34, cat: 132, startCat: 120, homeCat: 96, resultCat: 190, row: 44 };
 
 /** 높이 700 미만인 아이폰(SE 등)은 점수와 그림을 줄인다. */
 export const useSizes = () => (useWindowDimensions().height < 700 ? small : regular);
