@@ -21,8 +21,7 @@
       ["expo-splash-screen", {
         "backgroundColor": "#FFFFFF",
         "image": "./assets/splash.png",
-        "imageWidth": 160,
-        "dark": { "backgroundColor": "#161616", "image": "./assets/splash-dark.png" }
+        "imageWidth": 160
       }]
     ],
     "experiments": { "typedRoutes": true }

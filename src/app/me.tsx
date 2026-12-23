@@ -13,9 +13,9 @@ import { setMode, useMode } from '@/theme/mode';
 import { SPACE } from '@/theme/theme';
 
 const MODE_OPTIONS = [
-  { value: 'auto', label: '기기 설정' },
   { value: 'light', label: '밝게' },
   { value: 'dark', label: '어둡게' },
+  { value: 'auto', label: '기기 설정' },
 ] as const;
 
 export default function Me() {

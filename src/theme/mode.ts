@@ -2,10 +2,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 import { Appearance, useColorScheme } from 'react-native';
 
-export const MODES = ['auto', 'light', 'dark'] as const;
+const MODES = ['auto', 'light', 'dark'] as const;
 export type Mode = (typeof MODES)[number];
 
-let mode: Mode = 'auto';
+/** 고르기 전에는 기기가 어두워도 밝은 화면을 쓴다. */
+const DEFAULT: Mode = 'light';
+
+let mode: Mode = DEFAULT;
 const listeners = new Set<() => void>();
 
 function apply(next: Mode) {
@@ -17,8 +20,7 @@ function apply(next: Mode) {
 /** 첫 화면이 다른 색으로 번쩍이지 않게, 화면을 그리기 전에 부른다. */
 export async function loadMode(): Promise<void> {
   const saved = await AsyncStorage.getItem('mode').catch(() => null);
-  const found = MODES.find((m) => m === saved);
-  if (found && found !== 'auto') apply(found);
+  apply(MODES.find((m) => m === saved) ?? DEFAULT);
 }
 
 export function setMode(next: Mode) {
@@ -33,7 +35,7 @@ const subscribe = (notify: () => void) => {
 
 export const useMode = () => useSyncExternalStore(subscribe, () => mode);
 
-/** 지금 보여줄 색. 고른 것이 없으면 기기 설정을 따른다. */
+/** 지금 보여줄 색. '기기 설정'을 골랐을 때만 아이폰을 따른다. */
 export function useScheme(): 'light' | 'dark' {
   const device = useColorScheme();
   const chosen = useMode();
