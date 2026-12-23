@@ -163,7 +163,15 @@ export function useGame() {
     });
   };
 
+  /** 공유한 사람에게 힌트를 준다. 받았으면 true. */
+  const takeHint = () =>
+    run(async (id, before) => {
+      const { word } = await api.hint(id, before.puzzleNo);
+      keep({ ...before, hint: word });
+      setStatus(null);
+    });
+
   const clearStatus = () => setStatus((s) => (s === 'newPuzzle' ? s : null));
 
-  return { record, yesterdayAnswer, nextPuzzleAt, currentWord, status, loading, busy, justFinished, submit, clearStatus, reload: load };
+  return { record, yesterdayAnswer, nextPuzzleAt, currentWord, status, loading, busy, justFinished, submit, takeHint, clearStatus, reload: load };
 }

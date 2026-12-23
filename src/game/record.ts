@@ -14,7 +14,15 @@ export type DayRecord = {
   answer: string | null;
   /** 적은 순서. 시도 횟수는 길이로 구한다. */
   guesses: Guess[];
+  /** 공유하고 받은 10위 단어. */
+  hint?: string;
 };
+
+const HINT_RANK = 10;
+
+/** 이미 10위 안의 단어를 찾았으면 힌트가 도움이 되지 않아 권하지 않는다. 받은 힌트는 계속 볼 수 있다. */
+export const canSeeHint = (record: DayRecord) =>
+  record.hint !== undefined || !record.guesses.some((g) => g.rank !== null && g.rank <= HINT_RANK);
 
 export const normalizeWord = (raw: string) => raw.trim().normalize('NFC');
 

@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { AppState, StyleSheet } from 'react-native';
+import { AppState, Share, StyleSheet } from 'react-native';
 
 import { GameScreen } from './GameScreen';
 
@@ -8,6 +8,7 @@ jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn(),
 
 const WORDS: Record<string, object> = {
   하늘: { word: '하늘', score: 46.44, rank: 13, correct: false },
+  육지: { word: '육지', score: 54.07, rank: 1, correct: false },
   증오: { word: '증오', score: 18.85, rank: null, correct: false },
   바다: { word: '바다', score: 100, rank: null, correct: true },
 };
@@ -26,6 +27,7 @@ global.fetch = jest.fn(async (url: string, init: RequestInit) => {
     const day = 25 + server.puzzleNo;
     return reply(200, { puzzleNo: server.puzzleNo, date: `2026-12-${day}`, nextPuzzleAt: server.nextPuzzleAt || `2099-12-${day}T00:00:00+09:00`, yesterdayAnswer: server.puzzleNo > 1 ? '바다' : null });
   }
+  if (path.endsWith('/hint')) return reply(200, { rank: 10, word: '파도' });
   if (server.closed) return reply(410, { code: 'PUZZLE_CLOSED' });
   const found = WORDS[JSON.parse(init.body as string).word];
   return found ? reply(200, found) : reply(422, { code: 'UNKNOWN_WORD' });
@@ -137,6 +139,41 @@ test('새 날 첫 화면에서 어제의 단어를 보여준다', async () => {
   await type('하늘');
   await waitFor(() => expect(screen.getByText('12월 27일, 1번째')).toBeTruthy());
   expect(screen.queryByText('어제의 단어')).toBeNull();
+});
+
+test('친구에게 공유해야 10위 힌트를 보여준다', async () => {
+  const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.dismissedAction, activityType: undefined });
+  const asked = () => server.calls.some((c) => c.endsWith('/hint'));
+  await start();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('힌트 보기')).toBeTruthy());
+  await fireEvent.press(screen.getByText('힌트 보기'));
+  await fireEvent.press(screen.getByLabelText('친구에게 공유하기'));
+  expect(share).toHaveBeenCalledTimes(1);
+  expect(asked()).toBe(false); // 공유 창을 닫으면 힌트가 없다
+
+  share.mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
+  server.online = false;
+  await fireEvent.press(screen.getByLabelText('친구에게 공유하기'));
+  await waitFor(() => expect(screen.getByText('힌트를 가져오지 못했어요. 다시 눌러주세요')).toBeTruthy());
+  server.online = true;
+  await fireEvent.press(screen.getByLabelText('힌트 보기'));
+  await waitFor(() => expect(screen.getByText('파도')).toBeTruthy());
+  expect(share).toHaveBeenCalledTimes(2); // 이미 공유했으면 다시 묻지 않는다
+
+  await screen.unmount();
+  await start();
+  await waitFor(() => expect(screen.getByText('힌트 보기')).toBeTruthy());
+  await fireEvent.press(screen.getByText('힌트 보기'));
+  expect(screen.getByText('파도')).toBeTruthy();
+  share.mockRestore();
+});
+
+test('이미 10위 안의 단어를 찾았으면 힌트를 권하지 않는다', async () => {
+  await start();
+  await type('육지');
+  await waitFor(() => expect(screen.getByText('추측 1개')).toBeTruthy());
+  expect(screen.queryByText('힌트 보기')).toBeNull();
 });
 
 test('첫날에는 어제의 단어가 없다', async () => {

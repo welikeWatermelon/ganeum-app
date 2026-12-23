@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { formatDate } from '@/copy';
@@ -7,6 +7,7 @@ import { useGame } from '@/game/useGame';
 import { FinishedView } from './FinishedView';
 import { GuessInput } from './GuessInput';
 import { GameHeader } from './Header';
+import { HintSheet } from './HintSheet';
 import { HomeView } from './HomeView';
 import { PlayView, StartView } from './PlayView';
 import { Screen } from './Screen';
@@ -16,6 +17,7 @@ import { useKeyboardVisible } from './useKeyboardVisible';
 export function GameScreen() {
   const game = useGame();
   const insets = useSafeAreaInsets();
+  const [hintOpen, setHintOpen] = useState(false);
   const typing = useKeyboardVisible();
   const { record, status } = game;
   // 방금 맞혔으면 결과부터, 다시 켰으면 홈부터 보여준다. 버튼을 누르면 그 문제에서만 선택을 따른다
@@ -46,7 +48,7 @@ export function GameScreen() {
       <KeyboardAvoidingView behavior="padding" style={styles.fill}>
         <GameHeader note={note} />
         {count > 0 ? (
-          <PlayView key={record!.puzzleNo} record={record!} currentWord={game.currentWord} />
+          <PlayView key={record!.puzzleNo} record={record!} currentWord={game.currentWord} onHint={() => { Keyboard.dismiss(); setHintOpen(true); }} />
         ) : (
           <StartView yesterdayAnswer={game.yesterdayAnswer} />
         )}
@@ -63,6 +65,7 @@ export function GameScreen() {
         </View>
         {!typing && <View style={{ height: Math.max(insets.bottom - 14, 0) }} />}
       </KeyboardAvoidingView>
+      {record && <HintSheet key={record.puzzleNo} visible={hintOpen} hint={record.hint} onTakeHint={game.takeHint} onClose={() => setHintOpen(false)} />}
     </Screen>
   );
 }

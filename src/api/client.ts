@@ -50,6 +50,7 @@ async function request<T>(installId: string, method: 'GET' | 'POST', path: strin
 export const api = {
   today: (id: string) => request<Puzzle>(id, 'GET', '/puzzles/today'),
   guess: (id: string, no: number, word: string) => request<GuessResult>(id, 'POST', `/puzzles/${no}/guesses`, { word }),
+  hint: (id: string, no: number) => request<{ rank: number; word: string }>(id, 'POST', `/puzzles/${no}/hint`),
   neighbors: (id: string, no: number, answer: string) =>
     request<{ words: Neighbor[] }>(id, 'POST', `/puzzles/${no}/neighbors`, { answer }),
   visit: (id: string) => request<void>(id, 'POST', '/visits'),
