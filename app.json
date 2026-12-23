@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "말모이",
+    "slug": "malmoi",
+    "version": "1.0.0",
+    "scheme": "malmoi",
+    "platforms": ["ios", "web"],
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.welikewatermelon.malmoi",
+      "supportsTablet": false,
+      "config": { "usesNonExemptEncryption": false }
+    },
+    "web": { "output": "single" },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      ["expo-splash-screen", {
+        "backgroundColor": "#FFFFFF",
+        "image": "./assets/splash.png",
+        "imageWidth": 160,
+        "dark": { "backgroundColor": "#161616", "image": "./assets/splash-dark.png" }
+      }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
