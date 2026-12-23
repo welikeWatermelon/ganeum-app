@@ -65,7 +65,7 @@ export function GameScreen() {
         </View>
         {!typing && <View style={{ height: Math.max(insets.bottom - 14, 0) }} />}
       </KeyboardAvoidingView>
-      {record && <HintSheet key={record.puzzleNo} visible={hintOpen} hint={record.hint} onTakeHint={game.takeHint} onClose={() => setHintOpen(false)} />}
+      {record && <HintSheet key={record.puzzleNo} visible={hintOpen} hint={record.hint} rank={record.hintRank} onTakeHint={game.takeHint} onClose={() => setHintOpen(false)} />}
     </Screen>
   );
 }

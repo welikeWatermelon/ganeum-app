@@ -166,8 +166,8 @@ export function useGame() {
   /** 공유한 사람에게 힌트를 준다. 받았으면 true. */
   const takeHint = () =>
     run(async (id, before) => {
-      const { word } = await api.hint(id, before.puzzleNo);
-      keep({ ...before, hint: word });
+      const { word, rank } = await api.hint(id, before.puzzleNo);
+      keep({ ...before, hint: word, hintRank: rank });
       setStatus(null);
     });
 
