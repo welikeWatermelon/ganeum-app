@@ -1,7 +1,7 @@
 import { Redirect } from 'expo-router';
 import { useEffect, useState } from 'react';
 
-import { GameScreen } from '@/components/GameScreen';
+import { GameScreen } from '@/screens/game/GameScreen';
 import { hasSeenRules } from '@/storage/storage';
 
 /** 처음 켠 사람은 규칙부터 본다. */

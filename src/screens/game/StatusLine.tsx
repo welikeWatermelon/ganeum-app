@@ -3,8 +3,8 @@ import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
 
 import { STATUS_TEXT, type Status } from '@/copy';
 import { SPACE } from '@/theme/theme';
-import { SketchIcon } from './Sketch';
-import { Txt } from './Txt';
+import { SketchIcon } from '@/components/Sketch';
+import { Txt } from '@/components/Txt';
 
 type Props = { status: Status; action?: { label: string; onPress: () => void } };
 

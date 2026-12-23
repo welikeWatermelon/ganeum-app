@@ -6,11 +6,12 @@ import { formatDate } from '@/copy';
 import { useGame } from '@/game/useGame';
 import { FinishedView } from './FinishedView';
 import { GuessInput } from './GuessInput';
-import { GameHeader } from './Header';
+import { GameHeader } from '@/components/Header';
 import { HintSheet } from './HintSheet';
 import { HomeView } from './HomeView';
-import { PlayView, StartView } from './PlayView';
-import { Screen } from './Screen';
+import { PlayView } from './PlayView';
+import { Screen } from '@/components/Screen';
+import { StartView } from './StartView';
 import { StatusLine } from './StatusLine';
 import { useKeyboardVisible } from './useKeyboardVisible';
 
@@ -26,6 +27,11 @@ export function GameScreen() {
   const showResult = picked !== null && picked.puzzleNo === record?.puzzleNo ? picked.result : game.justFinished;
   const finished = record !== null && record.result !== 'playing';
   const count = record?.guesses.length ?? 0;
+
+  const openHint = () => {
+    Keyboard.dismiss();
+    setHintOpen(true);
+  };
 
   const note = record ? formatDate(record.date) + (count > 0 && !finished ? `, ${count}번째` : '') : '';
   const nextAction = status === 'newPuzzle' && count > 0 ? { label: '새 단어로', onPress: () => void game.reload(true) } : undefined;
@@ -48,7 +54,7 @@ export function GameScreen() {
       <KeyboardAvoidingView behavior="padding" style={styles.fill}>
         <GameHeader note={note} />
         {count > 0 ? (
-          <PlayView key={record!.puzzleNo} record={record!} currentWord={game.currentWord} onHint={() => { Keyboard.dismiss(); setHintOpen(true); }} />
+          <PlayView key={record!.puzzleNo} record={record!} currentWord={game.currentWord} onHint={openHint} />
         ) : (
           <StartView yesterdayAnswer={game.yesterdayAnswer} />
         )}
@@ -65,7 +71,16 @@ export function GameScreen() {
         </View>
         {!typing && <View style={{ height: Math.max(insets.bottom - 14, 0) }} />}
       </KeyboardAvoidingView>
-      {record && <HintSheet key={record.puzzleNo} visible={hintOpen} hint={record.hint} rank={record.hintRank} onTakeHint={game.takeHint} onClose={() => setHintOpen(false)} />}
+      {record && (
+        <HintSheet
+          key={record.puzzleNo}
+          visible={hintOpen}
+          hint={record.hint}
+          rank={record.hintRank}
+          onTakeHint={game.takeHint}
+          onClose={() => setHintOpen(false)}
+        />
+      )}
     </Screen>
   );
 }

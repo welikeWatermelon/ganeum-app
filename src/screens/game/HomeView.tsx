@@ -6,10 +6,10 @@ import type { DayRecord } from '@/game/record';
 import { currentStreak } from '@/game/stats';
 import { useRecords } from '@/storage/useRecords';
 import { SPACE, useSizes } from '@/theme/theme';
-import { Button } from './Button';
-import { Calendar } from './Calendar';
-import { PencilCat } from './PencilCat';
-import { HandTxt, Txt } from './Txt';
+import { Button } from '@/components/Button';
+import { Calendar } from '@/components/Calendar';
+import { PencilCat } from '@/components/PencilCat';
+import { HandTxt, Txt } from '@/components/Txt';
 
 type Props = { record: DayRecord; nextPuzzleAt: string; onResult: () => void; onNewDay: () => void };
 

@@ -36,3 +36,6 @@ export function moveMonth(month: string, by: number): string {
   const [year, m] = month.split('-').map(Number);
   return new Date(Date.UTC(year, m - 1 + by, 1)).toISOString().slice(0, 7);
 }
+
+/** 문제가 한국 자정에 바뀌므로 달력의 오늘도 한국 날짜로 정한다. */
+export const todayInKorea = () => new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);

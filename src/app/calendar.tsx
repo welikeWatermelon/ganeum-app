@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { Calendar } from '@/components/Calendar';
 import { BackHeader } from '@/components/Header';
 import { Screen } from '@/components/Screen';
+import { todayInKorea } from '@/game/stats';
 import { useRecords } from '@/storage/useRecords';
 import { SPACE } from '@/theme/theme';
 
@@ -17,8 +18,5 @@ export default function CalendarPage() {
     </Screen>
   );
 }
-
-/** 문제가 한국 자정에 바뀌므로 날짜도 한국 기준으로 맞춘다. */
-const todayInKorea = () => new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 const styles = StyleSheet.create({ content: { paddingTop: 8, paddingHorizontal: SPACE - 1, paddingBottom: 32 } });

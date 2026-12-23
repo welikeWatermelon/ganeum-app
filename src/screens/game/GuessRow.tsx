@@ -6,8 +6,8 @@ import { formatRank } from '@/copy';
 import type { Guess } from '@/game/record';
 import { toPercent } from '@/game/score';
 import { MOTION } from '@/theme/theme';
-import { Txt } from './Txt';
-import { Underline } from './Underline';
+import { Txt } from '@/components/Txt';
+import { Underline } from '@/components/Underline';
 
 type Props = { guess: Guess; index: number; height: number; current: boolean; fresh: boolean };
 

@@ -32,15 +32,29 @@ npm run lint
 
 ```
 src/
-├─ app/         화면 (expo-router)
-├─ api/         서버 호출. 오류를 코드로 바꿔 전달
-├─ game/        추측, 기록, 점수 규칙. 화면을 모르는 함수
-├─ storage/     기기 저장
-├─ reminder/    매일 아침 9시 알림. 서버 없이 아이폰이 직접 울려요
-├─ share/       앱 추천과 결과 공유. 카카오톡 공유로 바꿀 때 여기만 고쳐요
-├─ components/  고양이, 입력창, 목록 같은 부품
-└─ theme/       색, 크기, 글꼴, 움직임
+├─ app/           주소마다 파일 하나 (expo-router)
+├─ screens/game/  첫 화면의 상태별 모습: 시작, 추측, 정답, 홈, 힌트
+├─ components/    여러 화면이 같이 쓰는 부품: 글자, 버튼, 달력, 고양이
+├─ game/          게임 규칙과 진행 상태. 화면 모양은 몰라요
+├─ api/           서버 호출. 오류를 코드로 바꿔 전달
+├─ storage/       기기 저장
+├─ reminder/      매일 아침 9시 알림. 서버 없이 아이폰이 직접 울려요
+├─ share/         앱 추천과 결과 공유
+└─ theme/         색, 크기, 글꼴, 움직임, 밝게·어둡게
 ```
+
+- `game`, `api`, `storage`는 화면(`app`, `screens`, `components`)을 가져다 쓰지 않아요. `components`는 `screens`를 몰라요. 어기면 `npm run lint`가 실패해요.
+- PR을 올리면 타입, 린트, 테스트가 자동으로 돌아요.
+
+| 바꿀 것 | 볼 곳 |
+|---|---|
+| 색, 글자 크기, 움직임 시간 | `theme/theme.ts` |
+| 처음 화면 모드 | `theme/mode.ts`의 `DEFAULT` |
+| 앱 이름, 안내 문구 | `copy.ts` |
+| 점수 표시 규칙 | `game/score.ts` |
+| 저장하는 기록의 모양 | `game/record.ts` 항목을 더하는 건 괜찮아요. 모양을 바꾸면 `version`을 올리고 `parseRecord`에서 옛 기록을 새 모양으로 바꿔 주세요. 안 그러면 사용자의 달력이 비어요 |
+| 카카오톡 공유, 앱스토어 주소 | `share/share.ts` |
+| 알림 시각과 문구 | `reminder/reminder.ts` |
 
 ## 설계
 

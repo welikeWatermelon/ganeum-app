@@ -6,8 +6,8 @@ import { formatRank } from '@/copy';
 import type { Guess } from '@/game/record';
 import { toPercent } from '@/game/score';
 import { MOTION, SPACE, useSizes } from '@/theme/theme';
-import { PencilCat } from './PencilCat';
-import { Txt } from './Txt';
+import { PencilCat } from '@/components/PencilCat';
+import { Txt } from '@/components/Txt';
 
 /** IBM Plex Sans KR의 원래 줄 높이. 글자 크기의 1.5배 (1.085 + 0.415). */
 const FONT_HEIGHT = 1.5;

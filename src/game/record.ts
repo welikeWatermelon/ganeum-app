@@ -1,6 +1,6 @@
 /**
  * 하루치 기록. 언제 몇 번 만에 맞혔는지가 모두 들어 있어, 나중에 로그인을 붙이면 그대로 서버로 옮길 수 있다.
- * 형식을 바꾸면 version을 올린다.
+ * 항목을 더할 때는 없어도 되게(?) 둔다. 모양을 바꾸면 version을 올리고 parseRecord에서 옛 기록을 바꿔 줘야 달력이 비지 않는다.
  */
 export type Guess = { word: string; score: number; rank: number | null; correct: boolean; at: string };
 
