@@ -4,6 +4,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { DayRecord } from '@/game/record';
 import { bestPercent } from '@/game/score';
+import { shareResult } from '@/share/share';
 import { MOTION, SPACE, useSizes } from '@/theme/theme';
 import { Button } from './Button';
 import { PencilCat } from './PencilCat';
@@ -30,6 +31,7 @@ export function FinishedView({ record, justFinished, onHome }: { record: DayReco
           label="가까운 단어 1000개 보기"
           onPress={() => router.push({ pathname: '/near', params: { puzzleNo: record.puzzleNo, answer: record.answer } })}
         />
+        <Button label="결과 자랑하기" onPress={() => void shareResult(record).catch(() => {})} />
         <Button filled label="홈으로" onPress={onHome} />
       </View>
     </ScrollView>
