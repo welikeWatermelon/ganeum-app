@@ -1,0 +1,146 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { AppState } from 'react-native';
+
+import { GameScreen } from './GameScreen';
+
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() } }));
+
+const WORDS: Record<string, object> = {
+  하늘: { word: '하늘', score: 46.44, rank: 13, correct: false },
+  증오: { word: '증오', score: 18.85, rank: null, correct: false },
+  바다: { word: '바다', score: 100, rank: null, correct: true },
+};
+
+/** 진짜 서버와 같은 규칙으로 답하는 가짜 서버. */
+const server = { puzzleNo: 1, online: true, closed: false, calls: [] as string[] };
+
+const reply = (status: number, body: object) => ({ ok: status < 400, status, json: async () => body }) as Response;
+
+global.fetch = jest.fn(async (url: string, init: RequestInit) => {
+  if (!server.online) throw new TypeError('Network request failed');
+  const path = url.replace(/^.*\/v1/, '');
+  server.calls.push(path);
+  if (path === '/visits') return reply(204, {});
+  if (path === '/puzzles/today') {
+    const day = 25 + server.puzzleNo;
+    return reply(200, { puzzleNo: server.puzzleNo, date: `2026-12-${day}`, nextPuzzleAt: `2099-12-${day}T00:00:00+09:00` });
+  }
+  if (server.closed) return reply(410, { code: 'PUZZLE_CLOSED' });
+  if (path.endsWith('/give-up')) return reply(200, { answer: '바다' });
+  const found = WORDS[JSON.parse(init.body as string).word];
+  return found ? reply(200, found) : reply(422, { code: 'UNKNOWN_WORD' });
+}) as unknown as typeof fetch;
+
+const guesses = () => server.calls.filter((c) => c.endsWith('/guesses')).length;
+
+async function start() {
+  await render(<GameScreen />);
+  await waitFor(() => expect(screen.getByText(/12월/)).toBeTruthy());
+}
+
+async function type(word: string) {
+  const input = screen.getByLabelText('추측할 단어');
+  await fireEvent.changeText(input, word);
+  await fireEvent(input, 'submitEditing');
+}
+
+beforeEach(async () => {
+  Object.assign(server, { puzzleNo: 1, online: true, closed: false, calls: [] });
+  await AsyncStorage.clear();
+});
+
+test('추측하면 점수가 나오고 높은 순으로 쌓인다', async () => {
+  await start();
+  await type('증오');
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('12월 26일, 2번째')).toBeTruthy());
+  expect(screen.getAllByLabelText(/, \d+%, /).slice(-2).map((n) => n.props.accessibilityLabel)).toEqual(['하늘, 46%, 13위', '증오, 18%, 1000위 밖']);
+  expect(screen.getByLabelText('46%까지 그려진 고양이')).toBeTruthy();
+});
+
+test('없는 단어와 이미 적은 단어는 횟수에 넣지 않는다', async () => {
+  await start();
+  await type('사랑행');
+  await waitFor(() => expect(screen.getByText('목록에 없는 단어예요. 다른 말로 적어보세요')).toBeTruthy());
+  await type('하늘');
+  await type('증오');
+  await waitFor(() => expect(screen.getByText('12월 26일, 2번째')).toBeTruthy());
+  const before = guesses();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('이미 적은 단어예요')).toBeTruthy());
+  await type('love');
+  expect(guesses()).toBe(before);
+  expect(screen.getByText('12월 26일, 2번째')).toBeTruthy();
+});
+
+test('정답을 맞히면 끝나고, 다시 켜도 그대로다', async () => {
+  await start();
+  await type('하늘');
+  await type('바다');
+  await waitFor(() => expect(screen.getByLabelText('2번 만에 다 그렸어요')).toBeTruthy());
+  expect(screen.queryByLabelText('추측할 단어')).toBeNull();
+  await screen.unmount();
+  await start();
+  await waitFor(() => expect(screen.getByLabelText('2번 만에 다 그렸어요')).toBeTruthy());
+});
+
+test('포기는 한 번 더 묻고, 그날 최고 점수까지만 그린다', async () => {
+  await start();
+  await type('하늘');
+  await type('증오');
+  await waitFor(() => expect(screen.getByText('포기하기')).toBeTruthy());
+  await fireEvent.press(screen.getByText('포기하기'));
+  expect(server.calls.some((c) => c.endsWith('/give-up'))).toBe(false);
+  await fireEvent.press(screen.getByLabelText('포기하고 정답 보기'));
+  await waitFor(() => expect(screen.getByLabelText('오늘은 46%까지 그렸어요')).toBeTruthy());
+  expect(screen.getByText('바다')).toBeTruthy();
+});
+
+test('인터넷이 끊기면 기록을 지키고 다시 시도할 수 있다', async () => {
+  await start();
+  await type('증오');
+  await waitFor(() => expect(screen.getByText('12월 26일, 1번째')).toBeTruthy());
+  server.online = false;
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('인터넷이 끊겼어요. 기록은 그대로 있어요')).toBeTruthy());
+  server.online = true;
+  await fireEvent.press(screen.getByLabelText('다시 시도'));
+  await waitFor(() => expect(screen.getByText('12월 26일, 2번째')).toBeTruthy());
+});
+
+test('인터넷 없이 켜도 오늘 하던 기록이 열린다', async () => {
+  await start();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('12월 26일, 1번째')).toBeTruthy());
+  await screen.unmount();
+  server.online = false;
+  await start();
+  await waitFor(() => expect(screen.getByText('12월 26일, 1번째')).toBeTruthy());
+});
+
+test('풀던 문제가 닫히면 새 단어로 넘어간다', async () => {
+  await start();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('12월 26일, 1번째')).toBeTruthy());
+  Object.assign(server, { puzzleNo: 2, closed: true });
+  await type('증오');
+  await waitFor(() => expect(screen.getByText('새 단어가 나왔어요')).toBeTruthy());
+  expect(screen.getByText('12월 27일')).toBeTruthy();
+  expect(screen.getByText('오늘의 단어를 맞혀보세요')).toBeTruthy();
+});
+
+test('자정을 넘겨 돌아오면 풀던 문제를 지키고 새 단어로 갈지 고르게 한다', async () => {
+  const listen = jest.spyOn(AppState, 'addEventListener');
+  await start();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('12월 26일, 1번째')).toBeTruthy());
+  server.puzzleNo = 2;
+  const clock = jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2100-01-01T00:00:00Z'));
+  await act(async () => listen.mock.calls.filter(([type]) => type === 'change').forEach(([, wake]) => wake('active')));
+  clock.mockRestore();
+  await waitFor(() => expect(screen.getByText('새 단어로')).toBeTruthy());
+  expect(screen.getByText('12월 26일, 1번째')).toBeTruthy();
+  await fireEvent.press(screen.getByText('새 단어로'));
+  await waitFor(() => expect(screen.getByText('12월 27일')).toBeTruthy());
+});
