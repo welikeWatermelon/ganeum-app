@@ -1,6 +1,6 @@
 import { apiUrl } from './config';
 
-export type Puzzle = { puzzleNo: number; date: string; nextPuzzleAt: string };
+export type Puzzle = { puzzleNo: number; date: string; nextPuzzleAt: string; yesterdayAnswer: string | null };
 export type GuessResult = { word: string; score: number; rank: number | null; correct: boolean };
 export type Neighbor = { rank: number; word: string; score: number };
 

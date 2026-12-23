@@ -24,7 +24,7 @@ global.fetch = jest.fn(async (url: string, init: RequestInit) => {
   if (path === '/visits') return reply(204, {});
   if (path === '/puzzles/today') {
     const day = 25 + server.puzzleNo;
-    return reply(200, { puzzleNo: server.puzzleNo, date: `2026-12-${day}`, nextPuzzleAt: `2099-12-${day}T00:00:00+09:00` });
+    return reply(200, { puzzleNo: server.puzzleNo, date: `2026-12-${day}`, nextPuzzleAt: `2099-12-${day}T00:00:00+09:00`, yesterdayAnswer: server.puzzleNo > 1 ? '바다' : null });
   }
   if (server.closed) return reply(410, { code: 'PUZZLE_CLOSED' });
   const found = WORDS[JSON.parse(init.body as string).word];
@@ -110,6 +110,21 @@ test('점수와 정답이 iOS에서 잘리지 않는 줄 높이를 쓴다', asyn
   await type('바다');
   await waitFor(() => expect(screen.getByText('100%')).toBeTruthy());
   expectNoClippedText();
+});
+
+test('새 날 첫 화면에서 어제의 단어를 보여준다', async () => {
+  server.puzzleNo = 2;
+  await start();
+  await waitFor(() => expect(screen.getByText('어제의 단어')).toBeTruthy());
+  expect(screen.getByText('바다')).toBeTruthy();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByText('12월 27일, 1번째')).toBeTruthy());
+  expect(screen.queryByText('어제의 단어')).toBeNull();
+});
+
+test('첫날에는 어제의 단어가 없다', async () => {
+  await start();
+  expect(screen.queryByText('어제의 단어')).toBeNull();
 });
 
 test('인터넷이 끊기면 기록을 지키고 다시 시도할 수 있다', async () => {
