@@ -26,8 +26,6 @@ function statusOf(error: unknown): Status {
   }
 }
 
-export type Game = ReturnType<typeof useGame>;
-
 export function useGame() {
   const [record, setRecord] = useState<DayRecord | null>(null);
   const [yesterdayAnswer, setYesterdayAnswer] = useState<string | null>(null);
