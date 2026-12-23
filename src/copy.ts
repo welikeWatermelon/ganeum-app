@@ -18,4 +18,12 @@ export function formatDate(date: string): string {
   return `${month}월 ${day}일`;
 }
 
+/** 다음 단어까지 남은 시간. 분은 올림해서 '0분'이 나오지 않게 한다. */
+export function formatLeft(ms: number): string {
+  if (ms <= 0) return '곧 새 단어가 나와요';
+  const minutes = Math.ceil(ms / 60_000);
+  const hours = Math.floor(minutes / 60);
+  return `다음 단어까지 ${[hours > 0 && `${hours}시간`, minutes % 60 > 0 && `${minutes % 60}분`].filter(Boolean).join(' ')}`;
+}
+
 export const formatRank = (rank: number | null) => (rank === null ? '1000위 밖' : `${rank}위`);
