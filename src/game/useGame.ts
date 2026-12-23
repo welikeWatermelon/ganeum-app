@@ -30,6 +30,7 @@ export type Game = ReturnType<typeof useGame>;
 
 export function useGame() {
   const [record, setRecord] = useState<DayRecord | null>(null);
+  const [yesterdayAnswer, setYesterdayAnswer] = useState<string | null>(null);
   const [currentWord, setCurrentWord] = useState<string | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [loading, setLoading] = useState(true);
@@ -51,6 +52,7 @@ export function useGame() {
       const next = saved ?? newRecord(puzzle, now());
       latest.current.puzzle = puzzle;
       show(next);
+      setYesterdayAnswer(puzzle.yesterdayAnswer ?? null);
       setCurrentWord(next.guesses.at(-1)?.word ?? null);
       setJustFinished(false);
     },
@@ -161,5 +163,5 @@ export function useGame() {
 
   const clearStatus = () => setStatus((s) => (s === 'newPuzzle' ? s : null));
 
-  return { record, currentWord, status, loading, busy, justFinished, submit, clearStatus, reload: load };
+  return { record, yesterdayAnswer, currentWord, status, loading, busy, justFinished, submit, clearStatus, reload: load };
 }

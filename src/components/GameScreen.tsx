@@ -38,7 +38,7 @@ export function GameScreen() {
         {count > 0 ? (
           <PlayView key={record!.puzzleNo} record={record!} currentWord={game.currentWord} />
         ) : (
-          <StartView />
+          <StartView yesterdayAnswer={game.yesterdayAnswer} />
         )}
         {status && <StatusLine status={status} action={nextAction} />}
         <View style={styles.input}>
