@@ -1,11 +1,9 @@
-import { useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { formatDate } from '@/copy';
 import { useGame } from '@/game/useGame';
 import { FinishedView } from './FinishedView';
-import { GiveUpSheet } from './GiveUpSheet';
 import { GuessInput } from './GuessInput';
 import { GameHeader } from './Header';
 import { PlayView, StartView } from './PlayView';
@@ -16,7 +14,6 @@ import { useKeyboardVisible } from './useKeyboardVisible';
 export function GameScreen() {
   const game = useGame();
   const insets = useSafeAreaInsets();
-  const [asking, setAsking] = useState(false);
   const typing = useKeyboardVisible();
   const { record, status } = game;
   const finished = record !== null && record.result !== 'playing';
@@ -39,15 +36,7 @@ export function GameScreen() {
       <KeyboardAvoidingView behavior="padding" style={styles.fill}>
         <GameHeader note={note} />
         {count > 0 ? (
-          <PlayView
-            key={record!.puzzleNo}
-            record={record!}
-            currentWord={game.currentWord}
-            onGiveUp={() => {
-              Keyboard.dismiss();
-              setAsking(true);
-            }}
-          />
+          <PlayView key={record!.puzzleNo} record={record!} currentWord={game.currentWord} />
         ) : (
           <StartView />
         )}
@@ -64,15 +53,6 @@ export function GameScreen() {
         </View>
         {!typing && <View style={{ height: Math.max(insets.bottom - 14, 0) }} />}
       </KeyboardAvoidingView>
-      <GiveUpSheet
-        visible={asking}
-        busy={game.busy}
-        onKeep={() => setAsking(false)}
-        onGiveUp={async () => {
-          await game.giveUp();
-          setAsking(false);
-        }}
-      />
     </Screen>
   );
 }

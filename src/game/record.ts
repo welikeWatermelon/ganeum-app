@@ -10,7 +10,7 @@ export type DayRecord = {
   date: string;
   startedAt: string;
   finishedAt: string | null;
-  result: 'playing' | 'solved' | 'gaveUp';
+  result: 'playing' | 'solved';
   answer: string | null;
   /** 적은 순서. 시도 횟수는 길이로 구한다. */
   guesses: Guess[];
@@ -43,11 +43,6 @@ export function addGuess(record: DayRecord, guess: Guess): DayRecord {
     : { ...record, guesses };
 }
 
-export function giveUp(record: DayRecord, answer: string, now: string): DayRecord {
-  if (record.result !== 'playing') return record;
-  return { ...record, result: 'gaveUp', answer, finishedAt: now };
-}
-
 /** 화면의 정수가 같아도 순서가 맞도록 서버가 준 원래 점수로 정렬한다. */
 export const sortByScore = (guesses: Guess[]) => [...guesses].sort((a, b) => b.score - a.score);
 
@@ -57,7 +52,7 @@ export function parseRecord(raw: string | null): DayRecord | null {
     const ok =
       r.version === 1 &&
       Number.isInteger(r.puzzleNo) &&
-      ['playing', 'solved', 'gaveUp'].includes(r.result) &&
+      ['playing', 'solved'].includes(r.result) &&
       Array.isArray(r.guesses) &&
       r.guesses.every((g) => typeof g.word === 'string' && typeof g.score === 'number');
     return ok ? r : null;

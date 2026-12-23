@@ -9,7 +9,6 @@ const light = {
   line: '#D6D6D6',
   dot: '#B9B9B9',
   sketch: '#6A6A6A',
-  dim: 'rgba(36,36,36,0.45)',
 };
 
 export type Colors = typeof light;
@@ -23,7 +22,6 @@ const dark: Colors = {
   line: '#444444',
   dot: '#6A6A6A',
   sketch: '#A0A0A0',
-  dim: 'rgba(0,0,0,0.6)',
 };
 
 export const useColors = (): Colors => (useColorScheme() === 'dark' ? dark : light);
@@ -36,7 +34,7 @@ export const useSizes = () => (useWindowDimensions().height < 700 ? small : regu
 
 export const SPACE = 24;
 
-export const MOTION = { cat: 600, score: 400, row: 200, solve: 1200, reveal: 200, sheet: 250 };
+export const MOTION = { cat: 600, score: 400, row: 200, solve: 1200, reveal: 200 };
 
 export const FONTS = {
   400: 'IBMPlexSansKR_400Regular',

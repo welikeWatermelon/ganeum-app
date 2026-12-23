@@ -27,7 +27,6 @@ global.fetch = jest.fn(async (url: string, init: RequestInit) => {
     return reply(200, { puzzleNo: server.puzzleNo, date: `2026-12-${day}`, nextPuzzleAt: `2099-12-${day}T00:00:00+09:00` });
   }
   if (server.closed) return reply(410, { code: 'PUZZLE_CLOSED' });
-  if (path.endsWith('/give-up')) return reply(200, { answer: '바다' });
   const found = WORDS[JSON.parse(init.body as string).word];
   return found ? reply(200, found) : reply(422, { code: 'UNKNOWN_WORD' });
 }) as unknown as typeof fetch;
@@ -85,16 +84,13 @@ test('정답을 맞히면 끝나고, 다시 켜도 그대로다', async () => {
   await waitFor(() => expect(screen.getByLabelText('2번 만에 다 그렸어요')).toBeTruthy());
 });
 
-test('포기는 한 번 더 묻고, 그날 최고 점수까지만 그린다', async () => {
+test('정답을 맞히기 전에는 정답을 볼 방법이 없다', async () => {
   await start();
   await type('하늘');
   await type('증오');
-  await waitFor(() => expect(screen.getByText('포기하기')).toBeTruthy());
-  await fireEvent.press(screen.getByText('포기하기'));
-  expect(server.calls.some((c) => c.endsWith('/give-up'))).toBe(false);
-  await fireEvent.press(screen.getByLabelText('포기하고 정답 보기'));
-  await waitFor(() => expect(screen.getByLabelText('오늘은 46%까지 그렸어요')).toBeTruthy());
-  expect(screen.getByText('바다')).toBeTruthy();
+  await waitFor(() => expect(screen.getByText('추측 2개')).toBeTruthy());
+  expect(screen.queryByText(/포기|정답/)).toBeNull();
+  expect(screen.queryByText('바다')).toBeNull();
 });
 
 /** iOS는 줄 높이 밖으로 나간 글자를 자른다. IBM Plex Sans KR은 줄 높이가 글자 크기의 1.2배보다 작으면 윗부분이 잘린다. */

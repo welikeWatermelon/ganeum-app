@@ -5,7 +5,7 @@ import { AppState } from 'react-native';
 import { api, ApiError, type Puzzle } from '@/api/client';
 import type { Status } from '@/copy';
 import { getInstallId, loadPuzzle, loadRecord, savePuzzle, saveRecord } from '@/storage/storage';
-import { addGuess, findGuess, giveUp as closeRecord, isValidWord, newRecord, normalizeWord, type DayRecord } from './record';
+import { addGuess, findGuess, isValidWord, newRecord, normalizeWord, type DayRecord } from './record';
 
 const now = () => new Date().toISOString();
 const isOver = (puzzle: Puzzle) => Date.now() >= Date.parse(puzzle.nextPuzzleAt);
@@ -159,14 +159,7 @@ export function useGame() {
     });
   };
 
-  const giveUp = () =>
-    run(async (id, before) => {
-      const { answer } = await api.giveUp(id, before.puzzleNo);
-      keep(closeRecord(before, answer, now()));
-      setStatus(null);
-    });
-
   const clearStatus = () => setStatus((s) => (s === 'newPuzzle' ? s : null));
 
-  return { record, currentWord, status, loading, busy, justFinished, submit, giveUp, clearStatus, reload: load };
+  return { record, currentWord, status, loading, busy, justFinished, submit, clearStatus, reload: load };
 }

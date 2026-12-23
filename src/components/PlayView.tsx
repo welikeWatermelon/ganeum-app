@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import { sortByScore, type DayRecord } from '@/game/record';
 import { SPACE, useColors, useSizes } from '@/theme/theme';
@@ -20,9 +20,9 @@ export function StartView() {
   );
 }
 
-type Props = { record: DayRecord; currentWord: string | null; onGiveUp: () => void };
+type Props = { record: DayRecord; currentWord: string | null };
 
-export function PlayView({ record, currentWord, onGiveUp }: Props) {
+export function PlayView({ record, currentWord }: Props) {
   const { row } = useSizes();
   const colors = useColors();
   const typing = useKeyboardVisible();
@@ -49,9 +49,6 @@ export function PlayView({ record, currentWord, onGiveUp }: Props) {
       {!typing && (
         <View style={styles.tools}>
           <Txt size={16} line={44} weight={600}>추측 {guesses.length}개</Txt>
-          <Pressable accessibilityRole="button" onPress={onGiveUp} style={styles.giveUp}>
-            <Txt size={16} line={44} weight={400} color="sub">포기하기</Txt>
-          </Pressable>
         </View>
       )}
       <FlatList
@@ -80,7 +77,6 @@ const styles = StyleSheet.create({
   start: { flex: 1, alignItems: 'center', paddingTop: 8, paddingHorizontal: SPACE, overflow: 'hidden' },
   startBody: { marginTop: 6 },
   play: { flex: 1 },
-  tools: { height: 44, paddingHorizontal: SPACE, flexDirection: 'row', justifyContent: 'space-between' },
-  giveUp: { minWidth: 44, alignItems: 'flex-end' },
+  tools: { height: 44, paddingHorizontal: SPACE },
   list: { paddingHorizontal: SPACE, paddingBottom: 12 },
 });
