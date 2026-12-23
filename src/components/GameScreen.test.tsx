@@ -91,6 +91,19 @@ test('정답을 맞히면 결과에서 홈으로 갈 수 있고, 다시 켜면 �
   expect(screen.getByText('바다')).toBeTruthy();
 });
 
+test('결과를 자랑할 때 정답을 보내지 않는다', async () => {
+  const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
+  await start();
+  await type('하늘');
+  await type('바다');
+  await waitFor(() => expect(screen.getByLabelText('결과 자랑하기')).toBeTruthy());
+  await fireEvent.press(screen.getByLabelText('결과 자랑하기'));
+  const { message } = share.mock.calls[0][0] as { message: string };
+  expect(message).toContain('2번 만에 다 그렸어요');
+  expect(message).not.toMatch(/바다|하늘/);
+  share.mockRestore();
+});
+
 test('홈에서 연속 기록과 이번 달 기록을 보여준다', async () => {
   const solved = (puzzleNo: number) => ({ version: 1, puzzleNo, date: `2026-12-${25 + puzzleNo}`, startedAt: '', finishedAt: '', result: 'solved', answer: '강', guesses: [{ word: '강', score: 100, rank: null, correct: true, at: '' }] });
   await AsyncStorage.multiSet([1, 2].map((no) => [`record:${no}`, JSON.stringify(solved(no))]));

@@ -63,7 +63,7 @@ function Move({ name, label, hidden, onPress }: { name: 'back' | 'next'; label: 
 
 const styles = StyleSheet.create({
   calendar: { alignSelf: 'stretch' },
-  head: { flexDirection: 'row', justifyContent: 'space-between' },
+  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   move: { width: 44, height: 44 },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: { width: `${100 / 7}%` },

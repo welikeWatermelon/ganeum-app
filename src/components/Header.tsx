@@ -35,9 +35,9 @@ export function BackHeader({ title }: { title: string }) {
 }
 
 const styles = StyleSheet.create({
-  game: { height: 44, marginTop: 5, paddingLeft: SPACE, paddingRight: 13, flexDirection: 'row', justifyContent: 'space-between' },
-  side: { flexDirection: 'row', gap: 5 },
-  back: { height: 44, marginTop: 5, paddingHorizontal: 11, flexDirection: 'row' },
+  game: { minHeight: 44, marginTop: 5, paddingLeft: SPACE, paddingRight: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  side: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  back: { minHeight: 44, marginTop: 5, paddingHorizontal: 11, flexDirection: 'row', alignItems: 'center' },
   title: { flex: 1 },
   balance: { width: 44 },
 });

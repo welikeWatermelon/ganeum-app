@@ -3,7 +3,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { ReduceMotion, SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { shareApp } from '@/share/shareApp';
+import { shareApp } from '@/share/share';
 import { MOTION, SPACE, useColors } from '@/theme/theme';
 import { Button } from './Button';
 import { Txt } from './Txt';

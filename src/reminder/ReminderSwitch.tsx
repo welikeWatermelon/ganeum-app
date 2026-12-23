@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { Txt } from '@/components/Txt';
+import { useScheme } from '@/theme/mode';
 import { useColors } from '@/theme/theme';
 import { isReminderOn, turnOffReminder, turnOnReminder } from './reminder';
 
 export function ReminderSwitch() {
   const colors = useColors();
+  const scheme = useScheme();
   const [on, setOn] = useState(false);
   const [blocked, setBlocked] = useState(false);
 
@@ -43,7 +45,7 @@ export function ReminderSwitch() {
           value={on}
           onValueChange={(next) => void change(next)}
           trackColor={{ true: colors.ink, false: colors.line }}
-          thumbColor={colors.bg}
+          thumbColor={on || scheme === 'light' ? colors.bg : colors.sub} // 어두운 화면에서 꺼진 단추가 배경에 묻히지 않게
           ios_backgroundColor={colors.line}
         />
       </View>

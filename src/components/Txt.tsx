@@ -15,6 +15,7 @@ export function Txt({ size, line, weight = 500, color = 'ink', center, style, ..
   return (
     <Text
       maxFontSizeMultiplier={1.4}
+      lineBreakStrategyIOS="hangul-word" // '볼 수 있어/요'처럼 낱말 중간에서 줄이 바뀌지 않게
       {...rest}
       style={[
         { fontFamily: FONTS[weight], fontSize: size, lineHeight: line, color: colors[color] },
