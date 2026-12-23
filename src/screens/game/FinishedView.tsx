@@ -6,9 +6,9 @@ import type { DayRecord } from '@/game/record';
 import { bestPercent } from '@/game/score';
 import { shareResult } from '@/share/share';
 import { MOTION, SPACE, useSizes } from '@/theme/theme';
-import { Button } from './Button';
-import { PencilCat } from './PencilCat';
-import { HandTxt, Txt } from './Txt';
+import { Button } from '@/components/Button';
+import { PencilCat } from '@/components/PencilCat';
+import { HandTxt, Txt } from '@/components/Txt';
 
 /** 정답을 맞힌 뒤의 화면. 방금 맞혔으면 그림이 완성된 다음 단어가 나타난다. */
 export function FinishedView({ record, justFinished, onHome }: { record: DayRecord; justFinished: boolean; onHome: () => void }) {

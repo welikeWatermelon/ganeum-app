@@ -5,8 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { shareApp } from '@/share/share';
 import { MOTION, SPACE, useColors } from '@/theme/theme';
-import { Button } from './Button';
-import { Txt } from './Txt';
+import { Button } from '@/components/Button';
+import { Txt } from '@/components/Txt';
 
 type Props = { visible: boolean; hint: string | undefined; rank?: number; onTakeHint: () => Promise<boolean>; onClose: () => void };
 

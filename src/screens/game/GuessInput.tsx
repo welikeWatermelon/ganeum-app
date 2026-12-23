@@ -4,8 +4,8 @@ import { ActivityIndicator, Pressable, StyleSheet, TextInput, View, type TextInp
 import type { Status } from '@/copy';
 import { useScheme } from '@/theme/mode';
 import { FONTS, SPACE, useColors } from '@/theme/theme';
-import { SketchFrame } from './Sketch';
-import { Txt } from './Txt';
+import { SketchFrame } from '@/components/Sketch';
+import { Txt } from '@/components/Txt';
 
 type Props = {
   placeholder: string;
