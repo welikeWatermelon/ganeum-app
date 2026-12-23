@@ -10,7 +10,7 @@ import { PencilCat } from './PencilCat';
 import { HandTxt, Txt } from './Txt';
 
 /** 정답을 맞힌 뒤의 화면. 방금 맞혔으면 그림이 완성된 다음 단어가 나타난다. */
-export function FinishedView({ record, justFinished }: { record: DayRecord; justFinished: boolean }) {
+export function FinishedView({ record, justFinished, onHome }: { record: DayRecord; justFinished: boolean; onHome: () => void }) {
   const { resultCat, small } = useSizes();
   const before = bestPercent(record.guesses.slice(0, -1));
   const reveal = justFinished ? FadeIn.delay(MOTION.solve).duration(MOTION.reveal) : undefined;
@@ -30,7 +30,7 @@ export function FinishedView({ record, justFinished }: { record: DayRecord; just
           label="가까운 단어 1000개 보기"
           onPress={() => router.push({ pathname: '/near', params: { puzzleNo: record.puzzleNo, answer: record.answer } })}
         />
-        <Txt size={15} line={24} weight={400} color="sub" center style={styles.next}>다음 단어는 자정에 나와요</Txt>
+        <Button filled label="홈으로" onPress={onHome} />
       </View>
     </ScrollView>
   );
@@ -40,6 +40,5 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, alignItems: 'center', paddingHorizontal: SPACE - 1 },
   answer: { alignSelf: 'stretch' },
   hand: { marginTop: 12 },
-  bottom: { alignSelf: 'stretch', marginTop: 'auto', paddingTop: 24, paddingBottom: 48 },
-  next: { marginTop: 20 },
+  bottom: { alignSelf: 'stretch', marginTop: 'auto', paddingTop: 24, paddingBottom: 48, gap: 16 },
 });

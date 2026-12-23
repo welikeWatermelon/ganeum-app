@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -6,6 +7,7 @@ import { useGame } from '@/game/useGame';
 import { FinishedView } from './FinishedView';
 import { GuessInput } from './GuessInput';
 import { GameHeader } from './Header';
+import { HomeView } from './HomeView';
 import { PlayView, StartView } from './PlayView';
 import { Screen } from './Screen';
 import { StatusLine } from './StatusLine';
@@ -16,6 +18,10 @@ export function GameScreen() {
   const insets = useSafeAreaInsets();
   const typing = useKeyboardVisible();
   const { record, status } = game;
+  // 방금 맞혔으면 결과부터, 다시 켰으면 홈부터 보여준다. 버튼을 누르면 그 문제에서만 선택을 따른다
+  const [picked, setPicked] = useState<{ puzzleNo: number; result: boolean } | null>(null);
+  const pick = (result: boolean) => setPicked({ puzzleNo: record!.puzzleNo, result });
+  const showResult = picked !== null && picked.puzzleNo === record?.puzzleNo ? picked.result : game.justFinished;
   const finished = record !== null && record.result !== 'playing';
   const count = record?.guesses.length ?? 0;
 
@@ -26,7 +32,11 @@ export function GameScreen() {
     return (
       <Screen>
         <GameHeader note={note} />
-        <FinishedView key={record.puzzleNo} record={record} justFinished={game.justFinished} />
+        {showResult ? (
+          <FinishedView key={record.puzzleNo} record={record} justFinished={game.justFinished} onHome={() => pick(false)} />
+        ) : (
+          <HomeView record={record} nextPuzzleAt={game.nextPuzzleAt} onResult={() => pick(true)} onNewDay={() => void game.reload()} />
+        )}
       </Screen>
     );
   }

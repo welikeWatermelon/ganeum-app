@@ -13,7 +13,7 @@ const WORDS: Record<string, object> = {
 };
 
 /** 진짜 서버와 같은 규칙으로 답하는 가짜 서버. */
-const server = { puzzleNo: 1, online: true, closed: false, calls: [] as string[] };
+const server = { puzzleNo: 1, online: true, closed: false, nextPuzzleAt: '', calls: [] as string[] };
 
 const reply = (status: number, body: object) => ({ ok: status < 400, status, json: async () => body }) as Response;
 
@@ -24,7 +24,7 @@ global.fetch = jest.fn(async (url: string, init: RequestInit) => {
   if (path === '/visits') return reply(204, {});
   if (path === '/puzzles/today') {
     const day = 25 + server.puzzleNo;
-    return reply(200, { puzzleNo: server.puzzleNo, date: `2026-12-${day}`, nextPuzzleAt: `2099-12-${day}T00:00:00+09:00`, yesterdayAnswer: server.puzzleNo > 1 ? '바다' : null });
+    return reply(200, { puzzleNo: server.puzzleNo, date: `2026-12-${day}`, nextPuzzleAt: server.nextPuzzleAt || `2099-12-${day}T00:00:00+09:00`, yesterdayAnswer: server.puzzleNo > 1 ? '바다' : null });
   }
   if (server.closed) return reply(410, { code: 'PUZZLE_CLOSED' });
   const found = WORDS[JSON.parse(init.body as string).word];
@@ -45,7 +45,7 @@ async function type(word: string) {
 }
 
 beforeEach(async () => {
-  Object.assign(server, { puzzleNo: 1, online: true, closed: false, calls: [] });
+  Object.assign(server, { puzzleNo: 1, online: true, closed: false, nextPuzzleAt: '', calls: [] });
   await AsyncStorage.clear();
 });
 
@@ -73,15 +73,32 @@ test('없는 단어와 이미 적은 단어는 횟수에 넣지 않는다', asyn
   expect(screen.getByText('12월 26일, 2번째')).toBeTruthy();
 });
 
-test('정답을 맞히면 끝나고, 다시 켜도 그대로다', async () => {
+test('정답을 맞히면 결과에서 홈으로 갈 수 있고, 다시 켜면 홈이 나온다', async () => {
   await start();
   await type('하늘');
   await type('바다');
   await waitFor(() => expect(screen.getByLabelText('2번 만에 다 그렸어요')).toBeTruthy());
   expect(screen.queryByLabelText('추측할 단어')).toBeNull();
+  await fireEvent.press(screen.getByLabelText('홈으로'));
+  expect(screen.getByText('오늘은 다 그렸어요')).toBeTruthy();
+  expect(screen.getByText(/^다음 단어까지 /)).toBeTruthy();
   await screen.unmount();
   await start();
-  await waitFor(() => expect(screen.getByLabelText('2번 만에 다 그렸어요')).toBeTruthy());
+  await waitFor(() => expect(screen.getByText('오늘은 다 그렸어요')).toBeTruthy());
+  await fireEvent.press(screen.getByLabelText('2번 만에 맞힌 결과 보기'));
+  expect(screen.getByText('바다')).toBeTruthy();
+});
+
+test('자정이 되면 홈에서 새 단어로 넘어가고, 새 단어를 맞히면 결과부터 나온다', async () => {
+  server.nextPuzzleAt = new Date(Date.now() + 1500).toISOString();
+  await start();
+  await type('바다');
+  await waitFor(() => expect(screen.getByLabelText('홈으로')).toBeTruthy());
+  await fireEvent.press(screen.getByLabelText('홈으로'));
+  Object.assign(server, { puzzleNo: 2, nextPuzzleAt: '' });
+  await waitFor(() => expect(screen.getByText('오늘의 단어를 맞혀보세요')).toBeTruthy(), { timeout: 5000 });
+  await type('바다');
+  await waitFor(() => expect(screen.getByLabelText('1번 만에 다 그렸어요')).toBeTruthy());
 });
 
 test('정답을 맞히기 전에는 정답을 볼 방법이 없다', async () => {
