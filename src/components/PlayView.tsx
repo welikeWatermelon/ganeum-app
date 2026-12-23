@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
-import { sortByScore, type DayRecord } from '@/game/record';
+import { canSeeHint, sortByScore, type DayRecord } from '@/game/record';
 import { SPACE, useColors, useSizes } from '@/theme/theme';
 import { GuessRow } from './GuessRow';
 import { PencilCat } from './PencilCat';
@@ -26,9 +26,9 @@ export function StartView({ yesterdayAnswer }: { yesterdayAnswer: string | null 
   );
 }
 
-type Props = { record: DayRecord; currentWord: string | null };
+type Props = { record: DayRecord; currentWord: string | null; onHint: () => void };
 
-export function PlayView({ record, currentWord }: Props) {
+export function PlayView({ record, currentWord, onHint }: Props) {
   const { row } = useSizes();
   const colors = useColors();
   const typing = useKeyboardVisible();
@@ -55,6 +55,11 @@ export function PlayView({ record, currentWord }: Props) {
       {!typing && (
         <View style={styles.tools}>
           <Txt size={16} line={44} weight={600}>추측 {guesses.length}개</Txt>
+          {canSeeHint(record) && (
+            <Pressable accessibilityRole="button" onPress={onHint}>
+              <Txt size={16} line={44} weight={400} color="sub">힌트 보기</Txt>
+            </Pressable>
+          )}
         </View>
       )}
       <FlatList
@@ -84,6 +89,6 @@ const styles = StyleSheet.create({
   startBody: { marginTop: 6 },
   yesterday: { flexDirection: 'row', gap: 8 },
   play: { flex: 1 },
-  tools: { height: 44, paddingHorizontal: SPACE },
+  tools: { height: 44, paddingHorizontal: SPACE, flexDirection: 'row', justifyContent: 'space-between' },
   list: { paddingHorizontal: SPACE, paddingBottom: 12 },
 });
