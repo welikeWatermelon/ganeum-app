@@ -4,6 +4,7 @@ import { Appearance, useColorScheme } from 'react-native';
 
 const MODES = ['auto', 'light', 'dark'] as const;
 export type Mode = (typeof MODES)[number];
+export type Scheme = 'light' | 'dark';
 
 /** 고르기 전에는 기기가 어두워도 밝은 화면을 쓴다. */
 const DEFAULT: Mode = 'light';
@@ -36,7 +37,7 @@ const subscribe = (notify: () => void) => {
 export const useMode = () => useSyncExternalStore(subscribe, () => mode);
 
 /** 지금 보여줄 색. '기기 설정'을 골랐을 때만 아이폰을 따른다. */
-export function useScheme(): 'light' | 'dark' {
+export function useScheme(): Scheme {
   const device = useColorScheme();
   const chosen = useMode();
   if (chosen !== 'auto') return chosen;

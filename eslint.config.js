@@ -15,7 +15,7 @@ const forbid = (folders, targets) => ({
 
 module.exports = defineConfig([
   expoConfig,
-  forbid(['game', 'api', 'storage'], ['app', 'screens', 'components']),
+  forbid(['game', 'api', 'storage', 'cats'], ['app', 'screens', 'components']),
   forbid(['components', 'theme', 'share', 'reminder'], ['app', 'screens']),
   forbid(['screens'], ['app']),
   {
