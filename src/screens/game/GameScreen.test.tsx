@@ -79,7 +79,7 @@ test('정답을 맞히면 결과에서 홈으로 갈 수 있고, 다시 켜면 �
   await start();
   await type('하늘');
   await type('바다');
-  await waitFor(() => expect(screen.getByLabelText('2번 만에 다 그렸어요')).toBeTruthy());
+  await waitFor(() => expect(screen.getByText('2번 만에 맞혔어요')).toBeTruthy());
   expect(screen.queryByLabelText('추측할 단어')).toBeNull();
   await fireEvent.press(screen.getByLabelText('홈으로'));
   expect(screen.getByText('오늘은 다 그렸어요')).toBeTruthy();
@@ -89,6 +89,28 @@ test('정답을 맞히면 결과에서 홈으로 갈 수 있고, 다시 켜면 �
   await waitFor(() => expect(screen.getByText('오늘은 다 그렸어요')).toBeTruthy());
   await fireEvent.press(screen.getByLabelText('오늘 결과 보기'));
   expect(screen.getByText('바다')).toBeTruthy();
+});
+
+test('고양이의 제목과 한마디는 정답을 맞힌 뒤에만 나온다', async () => {
+  const hidden = () => {
+    expect(screen.queryByLabelText(/노래방 막곡|고음 올라가는/)).toBeNull();
+    expect(screen.queryByText(/노래방 막곡|고음 올라가는/)).toBeNull();
+  };
+  await start();
+  hidden();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByLabelText('46%까지 그려진 고양이')).toBeTruthy());
+  hidden();
+  await type('바다');
+  await waitFor(() => expect(screen.getByLabelText('100%까지 그려진 고양이, 노래방 막곡')).toBeTruthy());
+  expect(screen.getByLabelText('고음 올라가는 중이에요')).toBeTruthy();
+});
+
+test('날짜가 바뀌면 고양이도 바뀐다', async () => {
+  server.puzzleNo = 2;
+  await start();
+  await type('바다');
+  await waitFor(() => expect(screen.getByLabelText('100%까지 그려진 고양이, 밥상 뒤집기')).toBeTruthy());
 });
 
 test('결과를 자랑할 때 정답을 보내지 않는다', async () => {
@@ -128,7 +150,7 @@ test('자정이 되면 홈에서 새 단어로 넘어가고, 새 단어를 맞�
   Object.assign(server, { puzzleNo: 2, nextPuzzleAt: '' });
   await waitFor(() => expect(screen.getByText('오늘의 단어를 맞혀보세요')).toBeTruthy(), { timeout: 5000 });
   await type('바다');
-  await waitFor(() => expect(screen.getByLabelText('1번 만에 다 그렸어요')).toBeTruthy());
+  await waitFor(() => expect(screen.getByText('1번 만에 맞혔어요')).toBeTruthy());
 });
 
 test('정답을 맞히기 전에는 정답을 볼 방법이 없다', async () => {
