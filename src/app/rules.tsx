@@ -2,14 +2,17 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { PencilCat } from '@/components/PencilCat';
+import { CATS } from '@/cats/cats';
+import { CatDrawing } from '@/components/CatDrawing';
 import { Screen } from '@/components/Screen';
 import { Txt } from '@/components/Txt';
 import { markRulesSeen } from '@/storage/storage';
 import { SPACE } from '@/theme/theme';
 
+/** 설명에 쓰는 그림. 오늘 그림을 미리 보여주지 않게 하나로 정해 둔다. */
+const EXAMPLE = CATS[0];
 const RULES = [
-  { percent: 0, title: '아무 단어나 적어요', body: '몇 번을 적어도 괜찮아요' },
+  { percent: 20, title: '아무 단어나 적어요', body: '몇 번을 적어도 괜찮아요' },
   { percent: 52, title: '가까울수록 그려져요', body: '글자 모양이 아니라 뜻을 비교해요' },
   { percent: 100, title: '다 그려지면 정답이에요', body: '100%는 정답에서만 나와요' },
 ];
@@ -28,7 +31,7 @@ export default function Rules() {
         <View style={styles.rules}>
           {RULES.map((rule) => (
             <View key={rule.percent} style={styles.rule}>
-              <PencilCat percent={rule.percent} size={84} duration={0} />
+              <CatDrawing cat={EXAMPLE} percent={rule.percent} size={84} duration={0} />
               <View style={styles.text}>
                 <Txt size={18} line={28} weight={600}>{rule.title}</Txt>
                 <Txt size={15} line={22} weight={400} color="sub">{rule.body}</Txt>

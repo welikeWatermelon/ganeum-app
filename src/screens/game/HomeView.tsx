@@ -8,7 +8,8 @@ import { useRecords } from '@/storage/useRecords';
 import { SPACE, useSizes } from '@/theme/theme';
 import { Button } from '@/components/Button';
 import { Calendar } from '@/components/Calendar';
-import { PencilCat } from '@/components/PencilCat';
+import { catFor } from '@/cats/cats';
+import { CatDrawing } from '@/components/CatDrawing';
 import { HandTxt, Txt } from '@/components/Txt';
 
 type Props = { record: DayRecord; nextPuzzleAt: string; onResult: () => void; onNewDay: () => void };
@@ -35,7 +36,7 @@ export function HomeView({ record, nextPuzzleAt, onResult, onNewDay }: Props) {
 
   return (
     <ScrollView alwaysBounceVertical={false} showsVerticalScrollIndicator={false} contentContainerStyle={styles.home}>
-      <PencilCat percent={100} size={homeCat} duration={0} />
+      <CatDrawing cat={catFor(record)} percent={100} size={homeCat} duration={0} named />
       <Txt size={24} line={34} weight={600} center accessibilityRole="header" style={styles.title}>오늘은 다 그렸어요</Txt>
       <Txt size={16} line={24} weight={400} color="sub" center>{formatLeft(left)}</Txt>
       {/* 하루는 '이어서'라고 할 수 없어 이틀부터 보여준다. 기록을 읽는 동안에도 자리를 지킨다 */}

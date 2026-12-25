@@ -6,20 +6,21 @@ import { formatRank } from '@/copy';
 import type { Guess } from '@/game/record';
 import { toPercent } from '@/game/score';
 import { MOTION, SPACE, useSizes } from '@/theme/theme';
-import { PencilCat } from '@/components/PencilCat';
+import type { Cat } from '@/cats/cats';
+import { CatDrawing } from '@/components/CatDrawing';
 import { Txt } from '@/components/Txt';
 
 /** IBM Plex Sans KR의 원래 줄 높이. 글자 크기의 1.5배 (1.085 + 0.415). */
 const FONT_HEIGHT = 1.5;
 
 /** 방금 적은 단어의 점수. 단어가 바뀌면 처음부터 다시 그린다. */
-export function ScoreBoard({ guess }: { guess: Guess }) {
+export function ScoreBoard({ guess, cat }: { guess: Guess; cat: Cat }) {
   const sizes = useSizes();
   const percent = toPercent(guess.score, guess.correct);
   return (
     <View style={[styles.board, { minHeight: sizes.cat + 6 }]}>
       <View style={[styles.cat, { pointerEvents: 'none' }]}>
-        <PencilCat key={guess.word} percent={percent} size={sizes.cat} />
+        <CatDrawing key={guess.word} cat={cat} percent={percent} size={sizes.cat} />
       </View>
       <View accessible accessibilityLabel={`${guess.word}, ${percent}%, ${formatRank(guess.rank)}`} style={styles.text}>
         <Txt size={24} line={32} weight={600} numberOfLines={1} adjustsFontSizeToFit>{guess.word}</Txt>
