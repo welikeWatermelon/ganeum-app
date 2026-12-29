@@ -57,7 +57,7 @@ src/
 | 점수 표시 규칙 | `game/score.ts` |
 | 저장하는 기록의 모양 | `game/record.ts` 항목을 더하는 건 괜찮아요. 모양을 바꾸면 `version`을 올리고 `parseRecord`에서 옛 기록을 새 모양으로 바꿔 주세요. 안 그러면 사용자의 달력이 비어요 |
 | 카카오톡 공유, 앱스토어 주소 | `share/share.ts` |
-| 알림 시각과 문구 | `reminder/reminder.ts` |
+| 알림 시각과 문구 | `reminder/reminder.ts`, 홈에서 권하는 문구는 `reminder/ReminderOffer.tsx` |
 
 ## 설계
 

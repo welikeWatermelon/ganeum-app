@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { formatLeft } from '@/copy';
 import type { DayRecord } from '@/game/record';
+import { ReminderOffer } from '@/reminder/ReminderOffer';
 import { currentStreak } from '@/game/stats';
 import { useRecords } from '@/storage/useRecords';
 import { SPACE, useSizes } from '@/theme/theme';
@@ -41,6 +42,7 @@ export function HomeView({ record, nextPuzzleAt, onResult, onNewDay }: Props) {
       <Txt size={16} line={24} weight={400} color="sub" center>{formatLeft(left)}</Txt>
       {/* 하루는 '이어서'라고 할 수 없어 이틀부터 보여준다. 기록을 읽는 동안에도 자리를 지킨다 */}
       <View style={styles.streak}>{streak > 1 && <HandTxt size={27} line={36} center>{`${streak}일째 이어서 그렸어요`}</HandTxt>}</View>
+      <ReminderOffer />
       {records && <Calendar records={records} today={record.date} />}
       <View style={styles.bottom}>
         <Button label="오늘 결과 보기" onPress={onResult} />
