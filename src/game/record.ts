@@ -27,7 +27,12 @@ export const canSeeHint = (record: DayRecord) =>
 
 export const normalizeWord = (raw: string) => raw.trim().normalize('NFC');
 
-export const isValidWord = (word: string) => /^[가-힣]{1,20}$/.test(word);
+/** 서버에 묻지 않아도 알 수 있는 문제. 없으면 null. */
+export function wordProblem(word: string): 'notKorean' | 'spaced' | 'unknown' | null {
+  if (/[^가-힣\s]/.test(word)) return 'notKorean';
+  if (/\s/.test(word)) return 'spaced';
+  return word.length > 20 ? 'unknown' : null;
+}
 
 export function newRecord(puzzle: { puzzleNo: number; date: string }, now: string): DayRecord {
   return {

@@ -49,3 +49,7 @@ export async function loadPuzzle(): Promise<Puzzle | null> {
 
 export const hasSeenRules = async () => (await AsyncStorage.getItem('rulesSeen').catch(() => null)) === '1';
 export const markRulesSeen = () => AsyncStorage.setItem('rulesSeen', '1').catch(() => {});
+
+/** 홈에서 알림을 권한 적이 있는지. 한 번 답하면 다시 묻지 않는다. */
+export const wasReminderOffered = async () => (await AsyncStorage.getItem('reminderOffered').catch(() => null)) === '1';
+export const markReminderOffered = () => AsyncStorage.setItem('reminderOffered', '1').catch(() => {});

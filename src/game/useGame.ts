@@ -5,7 +5,8 @@ import { AppState } from 'react-native';
 import { api, ApiError, type Puzzle } from '@/api/client';
 import type { Status } from '@/copy';
 import { getInstallId, loadPuzzle, loadRecord, savePuzzle, saveRecord } from '@/storage/storage';
-import { addGuess, findGuess, isValidWord, newRecord, normalizeWord, type DayRecord } from './record';
+import { bestPercent } from './score';
+import { addGuess, findGuess, newRecord, normalizeWord, wordProblem, type DayRecord } from './record';
 
 const now = () => new Date().toISOString();
 const isOver = (puzzle: Puzzle) => Date.now() >= Date.parse(puzzle.nextPuzzleAt);
@@ -138,8 +139,9 @@ export function useGame() {
       await load();
       if (!latest.current.record) return false;
     }
-    if (!isValidWord(word)) {
-      warn('unknown');
+    const problem = wordProblem(word);
+    if (problem) {
+      warn(problem);
       return false;
     }
     if (findGuess(latest.current.record, word)) {
@@ -150,13 +152,14 @@ export function useGame() {
     return run(async (id, before) => {
       const result = await api.guess(id, before.puzzleNo, word);
       const next = addGuess(before, { ...result, at: now() });
+      const newBest = before.guesses.length > 0 && bestPercent(next.guesses) > bestPercent(before.guesses);
       if (result.correct) setJustFinished(true);
       keep(next);
       setCurrentWord(result.word);
       setStatus(null);
       const feedback = result.correct
         ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-        : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        : Haptics.impactAsync(newBest ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
       feedback.catch(() => {});
     });
   };
