@@ -103,7 +103,9 @@ test('없는 단어와 이미 적은 단어는 횟수에 넣지 않는다', asyn
   await type('하늘');
   await waitFor(() => expect(screen.getByText('이미 적은 단어예요')).toBeTruthy());
   await type('love');
-  await waitFor(() => expect(screen.getByText('한글 단어로 적어주세요')).toBeTruthy());
+  await waitFor(() => expect(screen.getByText('한국어로 적어주세요')).toBeTruthy());
+  await type('ㅋㅋ');
+  await waitFor(() => expect(screen.getByText('단어로 적어주세요')).toBeTruthy());
   await type('밥 먹기');
   await waitFor(() => expect(screen.getByText('띄어쓰기 없이 한 단어만 적어주세요')).toBeTruthy());
   expect(guesses()).toBe(before);

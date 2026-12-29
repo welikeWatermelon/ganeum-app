@@ -3,7 +3,8 @@ export const APP_NAME = '가늠';
 /** 정답이나 단어 뒤에 조사를 붙이지 않는다. 받침에 따라 어색해질 수 있다. */
 export const STATUS_TEXT = {
   unknown: '목록에 없는 단어예요. 다른 말로 적어보세요',
-  notKorean: '한글 단어로 적어주세요',
+  notKorean: '한국어로 적어주세요',
+  notWord: '단어로 적어주세요',
   spaced: '띄어쓰기 없이 한 단어만 적어주세요',
   repeated: '이미 적은 단어예요',
   offline: '인터넷이 끊겼어요. 기록은 그대로 있어요',
