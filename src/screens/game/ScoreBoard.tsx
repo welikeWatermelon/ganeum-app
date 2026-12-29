@@ -13,14 +13,14 @@ import { Txt } from '@/components/Txt';
 /** IBM Plex Sans KR의 원래 줄 높이. 글자 크기의 1.5배 (1.085 + 0.415). */
 const FONT_HEIGHT = 1.5;
 
-/** 방금 적은 단어의 점수. 단어가 바뀌면 처음부터 다시 그린다. */
-export function ScoreBoard({ guess, cat }: { guess: Guess; cat: Cat }) {
+/** 숫자는 방금 적은 단어의 점수, 고양이는 지금까지 가장 높은 점수(best)만큼. 낮은 점수가 나와도 그린 것은 지워지지 않는다. */
+export function ScoreBoard({ guess, cat, best }: { guess: Guess; cat: Cat; best: number }) {
   const sizes = useSizes();
   const percent = toPercent(guess.score, guess.correct);
   return (
     <View style={[styles.board, { minHeight: sizes.cat + 6 }]}>
       <View style={[styles.cat, { pointerEvents: 'none' }]}>
-        <CatDrawing key={guess.word} cat={cat} percent={percent} size={sizes.cat} />
+        <CatDrawing cat={cat} percent={best} size={sizes.cat} />
       </View>
       <View accessible accessibilityLabel={`${guess.word}, ${percent}%, ${formatRank(guess.rank)}`} style={styles.text}>
         <Txt size={24} line={32} weight={600} numberOfLines={1} adjustsFontSizeToFit>{guess.word}</Txt>

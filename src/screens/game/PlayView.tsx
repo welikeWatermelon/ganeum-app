@@ -3,6 +3,7 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { catFor } from '@/cats/cats';
 import { canSeeHint, sortByScore, type DayRecord } from '@/game/record';
+import { bestPercent } from '@/game/score';
 import { SPACE, useColors, useSizes } from '@/theme/theme';
 import { GuessRow } from './GuessRow';
 import { ScoreBoard } from './ScoreBoard';
@@ -34,7 +35,7 @@ export function PlayView({ record, currentWord, onHint }: Props) {
 
   return (
     <View style={styles.play}>
-      <ScoreBoard guess={current} cat={catFor(record)} />
+      <ScoreBoard guess={current} cat={catFor(record)} best={bestPercent(guesses)} />
       {!typing && (
         <View style={styles.tools}>
           <Txt size={16} line={44} weight={600}>추측 {guesses.length}개</Txt>
