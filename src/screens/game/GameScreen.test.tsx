@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import * as Haptics from 'expo-haptics';
 import { AppState, Share, StyleSheet } from 'react-native';
 
 import { GameScreen } from './GameScreen';
@@ -72,6 +73,25 @@ test('고양이는 지금까지 가장 높은 점수만큼 그려져 있고, 낮
   await waitFor(() => expect(screen.getByLabelText('54%까지 그려진 고양이')).toBeTruthy());
 });
 
+test('최고 점수를 넘었을 때만 진동이 세진다', async () => {
+  const tap = jest.mocked(Haptics.impactAsync);
+  tap.mockClear();
+  await start();
+  for (const [i, word] of ['하늘', '증오', '육지'].entries()) {
+    await type(word);
+    await waitFor(() => expect(tap).toHaveBeenCalledTimes(i + 1));
+  }
+  expect(tap.mock.calls.flat()).toEqual(['light', 'light', 'medium']); // 첫 추측은 넘을 기록이 없다
+});
+
+test('정답 화면에서는 결과 자랑하기가 맨 위에 있다', async () => {
+  await start();
+  await type('바다');
+  await waitFor(() => expect(screen.getByLabelText('결과 자랑하기')).toBeTruthy());
+  const labels = screen.getAllByRole('button').map((b) => b.props.accessibilityLabel);
+  expect(labels.slice(-3)).toEqual(['결과 자랑하기', '가까운 단어 1000개 보기', '홈으로']);
+});
+
 test('없는 단어와 이미 적은 단어는 횟수에 넣지 않는다', async () => {
   await start();
   await type('사랑행');
@@ -83,6 +103,9 @@ test('없는 단어와 이미 적은 단어는 횟수에 넣지 않는다', asyn
   await type('하늘');
   await waitFor(() => expect(screen.getByText('이미 적은 단어예요')).toBeTruthy());
   await type('love');
+  await waitFor(() => expect(screen.getByText('한글 단어로 적어주세요')).toBeTruthy());
+  await type('밥 먹기');
+  await waitFor(() => expect(screen.getByText('띄어쓰기 없이 한 단어만 적어주세요')).toBeTruthy());
   expect(guesses()).toBe(before);
   expect(screen.getByText('12월 26일, 2번째')).toBeTruthy();
 });

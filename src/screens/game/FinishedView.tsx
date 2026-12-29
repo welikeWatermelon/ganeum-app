@@ -31,12 +31,12 @@ export function FinishedView({ record, justFinished, onHome }: { record: DayReco
         <Txt size={16} line={24} weight={400} color="sub" center style={styles.count}>{`${record.guesses.length}번 만에 맞혔어요`}</Txt>
       </Animated.View>
       <View style={styles.bottom}>
+        <Button filled label="결과 자랑하기" onPress={() => void shareResult(record).catch(() => {})} />
         <Button
           label="가까운 단어 1000개 보기"
           onPress={() => router.push({ pathname: '/near', params: { puzzleNo: record.puzzleNo, answer: record.answer } })}
         />
-        <Button label="결과 자랑하기" onPress={() => void shareResult(record).catch(() => {})} />
-        <Button filled label="홈으로" onPress={onHome} />
+        <Button label="홈으로" onPress={onHome} />
       </View>
     </ScrollView>
   );
