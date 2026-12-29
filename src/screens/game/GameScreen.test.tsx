@@ -60,6 +60,18 @@ test('추측하면 점수가 나오고 높은 순으로 쌓인다', async () => 
   expect(screen.getByLabelText('46%까지 그려진 고양이')).toBeTruthy();
 });
 
+test('고양이는 지금까지 가장 높은 점수만큼 그려져 있고, 낮은 점수에 지워지지 않는다', async () => {
+  await start();
+  await type('하늘');
+  await waitFor(() => expect(screen.getByLabelText('46%까지 그려진 고양이')).toBeTruthy());
+  await type('증오');
+  await waitFor(() => expect(screen.getByText('12월 26일, 2번째')).toBeTruthy());
+  expect(screen.getAllByLabelText('증오, 18%, 1000위 밖').length).toBeGreaterThan(0);
+  expect(screen.getByLabelText('46%까지 그려진 고양이')).toBeTruthy();
+  await type('육지');
+  await waitFor(() => expect(screen.getByLabelText('54%까지 그려진 고양이')).toBeTruthy());
+});
+
 test('없는 단어와 이미 적은 단어는 횟수에 넣지 않는다', async () => {
   await start();
   await type('사랑행');

@@ -20,7 +20,7 @@ type Props = {
   named?: boolean;
 };
 
-/** 점수만큼 그려지는 고양이. 같은 %를 처음부터 다시 그리려면 key를 바꾼다. */
+/** 점수만큼 그려지는 고양이. percent가 오르면 그려져 있던 데서 이어 그린다. */
 export const CatDrawing = memo(function CatDrawing({ cat, percent, size, from = 0, duration = MOTION.cat, named = false }: Props) {
   const scheme = useScheme();
   const still = useReducedMotion() || duration === 0;
