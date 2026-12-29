@@ -8,7 +8,8 @@ test('풀어쓴 한글과 공백을 정리한다', () => {
 });
 
 test.each([
-  ['사랑', null], ['love', 'notKorean'], ['ㅋㅋ', 'notKorean'], ['사랑!', 'notKorean'], ['love you', 'notKorean'],
+  ['사랑', null], ['love', 'notKorean'], ['love you', 'notKorean'], ['사랑love', 'notKorean'], ['café', 'notKorean'], ['さくら', 'notKorean'], ['愛', 'notKorean'],
+  ['ㅋㅋ', 'notWord'], ['사ㄹ', 'notWord'], ['123', 'notWord'], ['?!', 'notWord'], ['😀', 'notWord'], ['사랑!', 'notWord'],
   ['밥 먹기', 'spaced'], ['가'.repeat(21), 'unknown'],
 ])('%p를 적으면 안내는 %p', (word, problem) => {
   expect(wordProblem(word)).toBe(problem);

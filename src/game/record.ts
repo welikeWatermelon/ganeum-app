@@ -27,9 +27,13 @@ export const canSeeHint = (record: DayRecord) =>
 
 export const normalizeWord = (raw: string) => raw.trim().normalize('NFC');
 
-/** 서버에 묻지 않아도 알 수 있는 문제. 없으면 null. */
-export function wordProblem(word: string): 'notKorean' | 'spaced' | 'unknown' | null {
-  if (/[^가-힣\s]/.test(word)) return 'notKorean';
+/** 로마자, 그리스·키릴 문자, 일본어 가나, 한자. */
+const FOREIGN = /[A-Za-z\u00C0-\u052F\u3040-\u30FF\u3400-\u9FFF]/;
+
+/** 서버에 묻지 않아도 알 수 있는 문제. 고칠 방법이 달라서 나눈다. 없으면 null. */
+export function wordProblem(word: string): 'notKorean' | 'notWord' | 'spaced' | 'unknown' | null {
+  if (FOREIGN.test(word)) return 'notKorean';
+  if (/[^가-힣\s]/.test(word)) return 'notWord'; // ㅋㅋ, 숫자, 기호, 이모지
   if (/\s/.test(word)) return 'spaced';
   return word.length > 20 ? 'unknown' : null;
 }
