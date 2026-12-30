@@ -4,7 +4,7 @@
     "slug": "ganeum",
     "version": "1.0.0",
     "scheme": "ganeum",
-    "platforms": ["ios", "web"],
+    "platforms": ["ios", "android", "web"],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -13,11 +13,27 @@
       "supportsTablet": false,
       "config": { "usesNonExemptEncryption": false }
     },
+    "android": {
+      "package": "com.welikewatermelon.ganeum",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-android.png",
+        "monochromeImage": "./assets/icon-android.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
     "web": { "output": "single" },
     "plugins": [
       "expo-router",
       "expo-font",
-      ["expo-notifications", { "enableRemoteNotifications": false }],
+      ["expo-notifications", {
+        "enableRemoteNotifications": false,
+        "icon": "./assets/icon-notification.png",
+        "color": "#242424"
+      }],
       ["expo-splash-screen", {
         "backgroundColor": "#FFFFFF",
         "image": "./assets/splash.png",
