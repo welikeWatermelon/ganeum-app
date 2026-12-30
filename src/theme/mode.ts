@@ -14,7 +14,7 @@ const listeners = new Set<() => void>();
 
 function apply(next: Mode) {
   mode = next;
-  Appearance.setColorScheme?.(next); // 키보드와 공유 창 같은 아이폰 화면도 같이 바뀐다
+  Appearance.setColorScheme?.(next); // 키보드와 공유 창 같은 휴대폰 화면도 같이 바뀐다
   listeners.forEach((notify) => notify());
 }
 
@@ -36,7 +36,7 @@ const subscribe = (notify: () => void) => {
 
 export const useMode = () => useSyncExternalStore(subscribe, () => mode);
 
-/** 지금 보여줄 색. '기기 설정'을 골랐을 때만 아이폰을 따른다. */
+/** 지금 보여줄 색. '기기 설정'을 골랐을 때만 휴대폰을 따른다. */
 export function useScheme(): Scheme {
   const device = useColorScheme();
   const chosen = useMode();
