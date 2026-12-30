@@ -48,13 +48,26 @@
     "typescript": "~6.0.3"
   },
   "jest": {
-    "preset": "jest-expo",
-    "setupFiles": [
-      "./jest.setup.ts"
+    "projects": [
+      {
+        "preset": "jest-expo/ios",
+        "setupFiles": [
+          "./jest.setup.ts"
+        ],
+        "moduleNameMapper": {
+          "^@/(.*)$": "<rootDir>/src/$1"
+        }
+      },
+      {
+        "preset": "jest-expo/android",
+        "setupFiles": [
+          "./jest.setup.ts"
+        ],
+        "moduleNameMapper": {
+          "^@/(.*)$": "<rootDir>/src/$1"
+        }
+      }
     ],
-    "moduleNameMapper": {
-      "^@/(.*)$": "<rootDir>/src/$1"
-    },
     "testTimeout": 20000
   }
 }

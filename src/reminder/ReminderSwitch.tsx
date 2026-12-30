@@ -16,7 +16,7 @@ export function ReminderSwitch() {
   useEffect(() => {
     const read = () => void isReminderOn().then(setOn).catch(() => setOn(false));
     read();
-    // 아이폰 설정에서 알림을 바꾸고 돌아올 수 있다
+    // 휴대폰 설정에서 알림을 바꾸고 돌아올 수 있다
     const subscription = AppState.addEventListener('change', (state) => state === 'active' && read());
     return () => subscription.remove();
   }, []);
@@ -51,7 +51,7 @@ export function ReminderSwitch() {
       </View>
       {blocked && (
         <Pressable accessibilityRole="button" onPress={() => void Linking.openSettings()} style={styles.blocked}>
-          <Txt size={14} line={22} weight={400} color="sub">알림이 꺼져 있어요. 여기를 눌러 아이폰 설정에서 켜주세요</Txt>
+          <Txt size={14} line={22} weight={400} color="sub">알림이 꺼져 있어요. 여기를 눌러 휴대폰 설정에서 켜주세요</Txt>
         </Pressable>
       )}
     </View>

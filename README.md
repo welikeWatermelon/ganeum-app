@@ -1,6 +1,6 @@
 # 가늠
 
-하루에 한 단어를 뜻으로 맞히는 iOS 게임이에요. 단어를 적으면 정답과 뜻이 얼마나 가까운지 %로 알려주고, 가까울수록 오늘의 고양이가 그려져요.
+하루에 한 단어를 뜻으로 맞히는 iOS·안드로이드 게임이에요. 단어를 적으면 정답과 뜻이 얼마나 가까운지 %로 알려주고, 가까울수록 오늘의 고양이가 그려져요.
 점수를 계산하는 서버는 [ganeum-server](https://github.com/welikeWatermelon/ganeum-server)에 있어요.
 
 - Expo SDK 58, React Native 0.88, TypeScript
@@ -8,7 +8,7 @@
 
 ## 실행
 
-아이폰에 앱스토어의 **Expo Go**를 설치하고, Windows PC와 같은 와이파이에 연결해요.
+휴대폰에 **Expo Go**를 설치하고(아이폰은 앱스토어, 안드로이드는 Play 스토어), Windows PC와 같은 와이파이에 연결해요.
 
 1. 서버 켜기: Windows PC의 PowerShell, `ganeum-server` 폴더에서 `.\run-local.cmd`
 2. 앱 켜기: Windows PC에서 PowerShell을 하나 더 열고, `ganeum-app` 폴더에서
@@ -18,7 +18,7 @@ npm install
 npx expo start
 ```
 
-3. 아이폰 카메라로 터미널의 QR 코드를 찍어요.
+3. 터미널의 QR 코드를 찍어요. 아이폰은 카메라로, 안드로이드는 Expo Go 안의 QR 스캐너로 찍어요.
 
 서버 주소는 적지 않아도 돼요. 개발 중에는 앱이 접속한 PC의 8080 포트를 그대로 써요. 연결이 안 되면 Windows 방화벽이 Java와 Node.js의 개인 네트워크 접속을 허용하는지 확인해 주세요.
 
@@ -39,12 +39,14 @@ src/
 ├─ game/          게임 규칙과 진행 상태. 화면 모양은 몰라요
 ├─ api/           서버 호출. 오류를 코드로 바꿔 전달
 ├─ storage/       기기 저장
-├─ reminder/      매일 아침 9시 알림. 서버 없이 아이폰이 직접 울려요
+├─ reminder/      매일 아침 9시 알림. 서버 없이 휴대폰이 직접 울려요
 ├─ share/         앱 추천과 결과 공유
 └─ theme/         색, 크기, 글꼴, 움직임, 밝게·어둡게
 ```
 
 - `game`, `api`, `storage`, `cats`는 화면(`app`, `screens`, `components`)을 가져다 쓰지 않아요. `components`는 `screens`를 몰라요. 어기면 `npm run lint`가 실패해요.
+- 아이폰과 안드로이드는 코드가 같아요. 다르게 움직여야 하는 곳만 `Platform.OS`로 나눠요. `npm test`는 같은 테스트를 두 기기 기준으로 한 번씩 돌려요.
+- `ios`, `android` 폴더는 빌드할 때 `app.json`으로 만들어지는 결과물이라 git에 없어요. 직접 고치지 말고 `app.json`을 고쳐 주세요.
 - PR을 올리면 타입, 린트, 테스트가 자동으로 돌아요.
 
 | 바꿀 것 | 볼 곳 |

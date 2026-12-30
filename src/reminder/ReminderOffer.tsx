@@ -13,7 +13,7 @@ const TEXT = {
 
 /**
  * 정답을 맞힌 뒤 홈에서 한 번만 권한다.
- * 아이폰의 허락 창은 한 번 거절하면 다시 띄울 수 없어서, '알려주세요'를 누른 사람에게만 보여준다.
+ * 휴대폰의 허락 창은 거절하면 다시 띄울 수 없어서, '알려주세요'를 누른 사람에게만 보여준다.
  */
 export function ReminderOffer() {
   const [step, setStep] = useState<keyof typeof TEXT | null>(null);

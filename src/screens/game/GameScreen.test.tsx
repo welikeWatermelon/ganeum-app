@@ -7,6 +7,9 @@ import { GameScreen } from './GameScreen';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() } }));
 
+// 알림은 휴대폰 기능이라 여기서는 꺼진 것으로 둔다. 알림 테스트는 reminder 폴더에 있다
+jest.mock('@/reminder/reminder', () => ({ isReminderOn: async () => false, turnOnReminder: async () => true, turnOffReminder: async () => {} }));
+
 const WORDS: Record<string, object> = {
   하늘: { word: '하늘', score: 46.44, rank: 13, correct: false },
   육지: { word: '육지', score: 54.07, rank: 1, correct: false },
