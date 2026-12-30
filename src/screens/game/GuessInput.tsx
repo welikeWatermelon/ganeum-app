@@ -83,7 +83,7 @@ export function GuessInput({ placeholder, status, busy, onSubmit, onEdit, onRetr
 
 const styles = StyleSheet.create({
   box: { height: 56, marginHorizontal: SPACE - 1, flexDirection: 'row', alignItems: 'center' },
-  input: { flex: 1, minWidth: 0, height: 44, marginLeft: 18, marginRight: 8, padding: 0, fontFamily: FONTS[500], fontSize: 18 },
+  input: { flex: 1, minWidth: 0, height: 44, marginLeft: 18, marginRight: 8, padding: 0, fontFamily: FONTS[500], fontSize: 18, includeFontPadding: false, textAlignVertical: 'center' },
   button: { height: 44, marginRight: 8, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.6 },
 });

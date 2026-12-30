@@ -18,7 +18,7 @@ export function Txt({ size, line, weight = 500, color = 'ink', center, style, ..
       lineBreakStrategyIOS="hangul-word" // '볼 수 있어/요'처럼 낱말 중간에서 줄이 바뀌지 않게
       {...rest}
       style={[
-        { fontFamily: FONTS[weight], fontSize: size, lineHeight: line, color: colors[color] },
+        { fontFamily: FONTS[weight], fontSize: size, lineHeight: line, color: colors[color], includeFontPadding: false }, // 안드로이드가 글자 위아래에 더하는 여백을 뺀다
         center && { textAlign: 'center' },
         style,
       ]}
